@@ -1,5 +1,5 @@
-const CACHE="beijing-journey-v2.0.1";
-const CORE=["./","./index.html","./styles.css","./v2.css","./app.js","./v2.js","./manifest.webmanifest","./logo.svg","./icon.svg"];
+const CACHE="beijing-journey-v3.0.0";
+const CORE=["./","./index.html","./styles.css","./v2.css","./v3.css","./app.js","./v2.js","./v3.js","./manifest.webmanifest","./logo.svg","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
