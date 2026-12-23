@@ -1,14 +1,14 @@
 {
-  "name": "Beijing Travel Companion",
+  "name": "Beijing Journey · Travel Companion",
   "short_name": "Beijing Trip",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5f0e7",
-  "theme_color": "#711b22",
-  "lang": "th",
+  "background_color": "#f7f4ee",
+  "theme_color": "#7b1e24",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "assets/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
