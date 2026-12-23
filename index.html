@@ -3,32 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#7b1e24">
-<meta name="description" content="Personal Travel Companion — Beijing 2026/27">
+<meta name="theme-color" content="#6f1d28">
+<meta name="description" content="Beijing Journey — Modern Imperial Luxury Travel Companion">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>Beijing Journey · Travel Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="v2.css">
 </head>
 <body>
 <div class="app-shell">
 <header class="topbar">
   <button class="brand" data-tab="home" aria-label="หน้าแรก">
     <img src="logo.svg" alt="" class="logo">
+    <span class="brand-copy"><b>BEIJING JOURNEY</b><small>YOUR PERSONAL TRAVEL COMPANION</small></span>
   </button>
   <button class="icon-btn" id="installBtn" hidden title="ติดตั้งแอป">＋</button>
 </header>
 <main id="view" class="view" aria-live="polite"></main>
 <nav class="bottom-nav" aria-label="เมนูหลัก">
-  <button data-tab="home" class="active"><span>⌂</span>หน้าหลัก</button>
-  <button data-tab="itinerary"><span>▤</span>แพลน</button>
-  <button data-tab="map"><span>⌖</span>แผนที่</button>
-  <button data-tab="journal"><span>▧</span>บันทึก</button>
-  <button data-tab="more"><span>⋯</span>เพิ่มเติม</button>
+  <button data-tab="home" class="active"><span>⌂</span>Home</button>
+  <button data-tab="itinerary"><span>▤</span>Plan</button>
+  <button data-tab="map"><span>⌖</span>Explore</button>
+  <button data-tab="journal"><span>▧</span>Memories</button>
+  <button data-tab="more"><span>⋯</span>More</button>
 </nav>
 </div>
 <div id="modalRoot"></div>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" class="toast"></div>
 <script src="app.js"></script>
-</body></html>
+<script src="v2.js"></script>
+</body>
+</html>
