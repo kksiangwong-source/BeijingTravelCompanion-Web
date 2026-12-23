@@ -1,0 +1,19 @@
+/* V5: ensure every major surface, including legacy V3 hero and day filters, follows the selected theme. */
+html[data-bj-theme] body{background:var(--bj-bg)!important;color:var(--bj-text)!important}
+html[data-bj-theme] .app-shell{background:var(--bj-bg)}
+html[data-bj-theme] .topbar,html[data-bj-theme] .bottom-nav{background:var(--bj-bg)!important;border-color:var(--bj-line)!important}
+html[data-bj-theme] .hero{background:radial-gradient(circle at 88% 18%,color-mix(in srgb,var(--bj-gold) 20%,transparent),transparent 27%),linear-gradient(132deg,var(--bj-hero1),var(--bj-hero2))!important;border-color:var(--bj-line)!important;color:var(--bj-text)!important}
+html[data-bj-theme] .hero h1,html[data-bj-theme] .hero .count strong{color:var(--bj-text)!important}
+html[data-bj-theme] .hero .eyebrow,html[data-bj-theme] .hero .count small{color:var(--bj-gold)!important}
+html[data-bj-theme] .hero .count{background:color-mix(in srgb,var(--bj-card) 70%,transparent)!important;border-color:var(--bj-line)!important}
+html[data-bj-theme] .card,html[data-bj-theme] .item,html[data-bj-theme] .stat,html[data-bj-theme] .quick,html[data-bj-theme] .modal,html[data-bj-theme] .empty{background:var(--bj-card)!important;border-color:var(--bj-line)!important;color:var(--bj-text)!important}
+html[data-bj-theme] .section-head h2,html[data-bj-theme] .stat strong,html[data-bj-theme] .eyebrow,html[data-bj-theme] .time{color:var(--bj-gold)!important}
+html[data-bj-theme] .btn:not(.secondary):not(.ghost){background:var(--bj-accent)!important;border-color:var(--bj-accent)!important}
+html[data-bj-theme] .btn.secondary,html[data-bj-theme] .btn.ghost,html[data-bj-theme] .day-tabs button,html[data-bj-theme] .subnav button{background:var(--bj-card)!important;border-color:var(--bj-line)!important;color:var(--bj-gold)!important}
+html[data-bj-theme] .day-tabs button.active,html[data-bj-theme] .subnav button.active{background:var(--bj-accent)!important;border-color:var(--bj-accent)!important;color:#fff!important}
+html[data-bj-theme] .field input,html[data-bj-theme] .field select,html[data-bj-theme] .field textarea{background:var(--bj-bg)!important;border-color:var(--bj-line)!important;color:var(--bj-text)!important}
+html[data-bj-theme] .muted,html[data-bj-theme] .small.muted{color:var(--bj-muted)!important}
+html[data-bj-theme] .progress,html[data-bj-theme] .bar{background:var(--bj-line)!important}
+html[data-bj-theme] .progress i,html[data-bj-theme] .bar i{background:linear-gradient(90deg,var(--bj-accent),var(--bj-gold))!important}
+.day-tabs{scroll-behavior:smooth;scrollbar-width:thin;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.day-tabs button{scroll-snap-align:center;flex:0 0 auto}
