@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#711b22"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Beijing Trip">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<title>Beijing Travel Companion</title>
+</head>
+<body>
+<header class="hero">
+ <div class="topline"><span>北京 · CHINA</span><span class="pill">PRIVATE TRIP</span></div>
+ <div class="eyebrow">YOUR PERSONAL TRAVEL COMPANION</div>
+ <h1>Beijing Journey<br><em>2026 — 2027</em></h1>
+ <p>28 DEC 2026 — 03 JAN 2027 · 2 TRAVELERS</p>
+ <div class="countdown"><div><b id="days">--</b><small>DAYS</small></div><div><b id="hours">--</b><small>HOURS</small></div><div><b id="minutes">--</b><small>MIN</small></div><div><b id="seconds">--</b><small>SEC</small></div></div>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-page="home">หน้าหลัก</button><button class="tab" data-page="itinerary">กำหนดการ</button><button class="tab" data-page="expenses">ค่าใช้จ่าย</button><button class="tab" data-page="tools">เครื่องมือ</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="section-head"><div><small>TRIP OVERVIEW</small><h2>ภาพรวมการเดินทาง</h2></div><span class="seal">京</span></div>
+ <div class="grid2">
+  <article class="stat"><small>TRAVELERS</small><strong>2</strong><span>ผู้เดินทาง</span></article>
+  <article class="stat"><small>DURATION</small><strong>7 <i>วัน</i></strong><span>6 คืน</span></article>
+  <article class="stat"><small>TRIP BUDGET</small><strong>฿35,000</strong><span>งบประมาณรวม</span></article>
+  <article class="stat"><small>HOTEL PAID</small><strong>฿11,191</strong><span>รวมอาหารเช้า</span></article>
+ </div>
+ <article class="panel"><div class="panel-title">ที่พัก <span class="tag">BOOKED</span></div><h3>Lavande Hotel</h3><p>Songjiazhuang Metro Station Branch</p><p class="muted">28 ธ.ค. 2026 – 3 ม.ค. 2027 · 6 คืน</p></article>
+ <article class="panel"><div class="panel-title">เที่ยวบิน <span class="tag">AIR CHINA</span></div><div class="flight"><b>CA804</b><span>28 DEC · BKK 00:20 → Beijing 06:05</span></div><div class="flight"><b>CA885</b><span>03 JAN · PEK T3 09:20 → BKK 13:40</span></div><p class="muted">โปรดตรวจสอบสนามบินขาเข้าและรายละเอียดกับ e-ticket อีกครั้ง</p></article>
+ <article class="panel"><div class="panel-title">อัตราแลกเปลี่ยนเริ่มต้น</div><div class="rate">1 THB <span>≈</span> 4.8 CNY</div><p class="muted">ค่าเริ่มต้นสำหรับคำนวณ ปรับได้ในเครื่องมือ</p></article>
+</section>
+<section id="itinerary" class="page">
+ <div class="section-head"><div><small>YOUR DAILY PLAN</small><h2>กำหนดการรายวัน</h2></div><button class="gold-btn" id="addDay">+ เพิ่มสถานที่</button></div>
+ <div id="daysList"></div>
+</section>
+<section id="expenses" class="page">
+ <div class="section-head"><div><small>TRAVEL FINANCE</small><h2>ค่าใช้จ่าย</h2></div></div>
+ <article class="panel"><small class="muted">งบประมาณรวม (THB)</small><div class="budget" id="budgetTotal">฿35,000</div><div class="progress"><span id="budgetBar"></span></div><p class="muted" id="budgetCaption">บันทึกค่าใช้จ่ายของทริปนี้</p></article>
+ <article class="panel"><h3>เพิ่มรายการค่าใช้จ่าย</h3><label>รายละเอียด<input id="expenseName" placeholder="เช่น ค่าอาหารกลางวัน"></label><div class="grid2"><label>จำนวนเงิน<input id="expenseAmount" type="number" inputmode="decimal" placeholder="0"></label><label>สกุลเงิน<select id="expenseCurrency"><option>THB</option><option>CNY</option></select></label></div><button class="primary" id="saveExpense">บันทึกค่าใช้จ่าย</button></article>
+ <div id="expenseList"></div>
+</section>
+<section id="tools" class="page">
+ <div class="section-head"><div><small>TRAVEL ESSENTIALS</small><h2>เครื่องมือเดินทาง</h2></div></div>
+ <article class="panel"><h3>แปลงค่าเงิน</h3><label>จำนวนเงินบาท (THB)<input id="thb" type="number" value="100" inputmode="decimal"></label><label>อัตราแลกเปลี่ยน (CNY ต่อ 1 THB)<input id="fx" type="number" value="4.8" step="0.01" inputmode="decimal"></label><div class="rate" id="cnyResult">480 CNY</div></article>
+ <article class="panel"><h3>เช็กลิสต์ก่อนเดินทาง</h3><div id="packing"></div></article>
+ <article class="panel"><h3>ประโยคภาษาจีนพื้นฐาน</h3><div class="phrase"><b>你好 (Nǐ hǎo)</b><span>สวัสดี</span></div><div class="phrase"><b>谢谢 (Xièxie)</b><span>ขอบคุณ</span></div><div class="phrase"><b>多少钱？(Duōshǎo qián?)</b><span>ราคาเท่าไหร่</span></div><div class="phrase"><b>洗手间在哪里？</b><span>ห้องน้ำอยู่ที่ไหน</span></div></article>
+ <article class="panel"><h3>แผนที่ปักกิ่ง</h3><p class="muted">เปิดแผนที่ออนไลน์เพื่อค้นหาสถานที่และเส้นทาง</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Beijing+China" target="_blank" rel="noopener">เปิด Google Maps ↗</a>　<a class="maplink" href="https://www.amap.com/" target="_blank" rel="noopener">เปิด AMap ↗</a></article>
+</section>
+</main>
+<footer>北京 · BEIJING TRAVEL COMPANION <span>Made for your journey</span></footer>
+<dialog id="editDialog"><form method="dialog" id="editForm"><h3 id="dialogTitle">เพิ่มสถานที่</h3><input type="hidden" id="editId"><label>วันที่<select id="editDay"></select></label><label>เวลา<input id="editTime" type="time" value="09:00"></label><label>ชื่อสถานที่<input id="editPlace" required placeholder="ชื่อสถานที่"></label><label>ภาษาจีน / หมายเหตุ<input id="editNote" placeholder="ชื่อภาษาจีน หรือหมายเหตุ"></label><div class="dialog-actions"><button class="secondary" value="cancel">ยกเลิก</button><button class="primary" id="commitEdit" value="default">บันทึก</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
