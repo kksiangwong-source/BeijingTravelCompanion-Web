@@ -1,0 +1,14 @@
+/* V7 modal language and Memories delete controls */
+.v7-memory-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.v7-delete-entry{border-color:var(--bj-line,#444)!important;color:var(--bj-gold,#d5b477)!important}
+.bj-thumb{position:relative}
+.v7-photo-delete{position:absolute;top:6px;right:6px;z-index:5;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#8e2631;color:#fff;border:1px solid #fff9;font-size:21px;font-weight:700;line-height:1;box-shadow:0 2px 8px #0008;cursor:pointer}
+.v7-photo-delete:focus-visible{outline:3px solid var(--bj-gold,#d5b477);outline-offset:2px}
+#modalRoot .modal{max-height:calc(100dvh - 36px);overflow:auto}
+#modalRoot .modal-head h2{overflow-wrap:anywhere}
+@media(max-width:480px){
+ #modalRoot .modal{width:min(94vw,520px);max-height:calc(100dvh - 28px);padding:16px}
+ #modalRoot .field label{font-size:13px}
+ #modalRoot .btn{min-height:42px}
+ .v7-photo-delete{width:30px;height:30px}
+}
