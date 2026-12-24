@@ -1,29 +1,42 @@
-BEIJING JOURNEY — ITINERARY UPDATE v4 (FORCE MIGRATION)
+BEIJING JOURNEY — SUPABASE SOCIAL/AUTH PATCH (INITIAL UI INTEGRATION)
 
-เหตุผลที่ทำ v4:
-- v3 อัปโหลดไฟล์หลักขึ้น GitHub แล้ว แต่หน้าจอยังแสดงแผนเดิม
-- v4 เปลี่ยน Migration Revision จาก r1 เป็น r2 เพื่อให้แอปนำข้อมูล itinerary ชุดใหม่เข้าอีกครั้ง
-- เปลี่ยน Service Worker cache เป็น v4 เพื่อบังคับสร้าง cache ใหม่
+Files:
+- index.html (complete replacement)
+- sw.js (complete replacement; cache version bumped)
+- social-auth.js (new)
+- social-auth.css (new)
 
-ติดตั้ง:
-1. สำรองข้อมูลแอปก่อน โดยเฉพาะ Daily Itinerary และ Destination Pins
-2. แตก ZIP นี้
-3. อัปโหลดไฟล์ 3 ไฟล์ในโฟลเดอร์ ZIP ไปยัง repository root และ Replace:
-   index.html
-   sw.js
-   itinerary-update.js
-4. Commit changes แล้วรอ GitHub Pages deploy สำเร็จ
-5. ปิดแท็บ/แอป Beijing Journey ให้หมด แล้วเปิด URL ใหม่
-6. เปิด Plan > Daily Itinerary ตรวจสอบวันที่ 29 ธ.ค. ว่ามีกิจกรรมหรือไม่
+IMPORTANT STATUS:
+This is an initial client integration package, not a production-ready launch.
+It expects the Supabase project and SQL tables/storage policies previously configured.
+It uses only the project's Publishable Key in browser code. Never add a Secret or Service Role key.
 
-หากยังเห็นข้อมูลเดิม:
-- เปิดเว็บไซต์ผ่าน browser ปกติ ไม่ใช่ไอคอน PWA ที่ติดตั้งไว้ก่อน
-- ทดลองเปิด Private/Incognito window
-- ถ้าในหน้าต่างส่วนตัวแสดงข้อมูลใหม่ แปลว่าเครื่องเดิมยังเก็บข้อมูล localStorage หรือ service worker เก่าไว้
+INSTALL:
+1. Download and unzip this package.
+2. In GitHub repository kksiangwong-source/BeijingTravelCompanion-Web, upload/replace:
+   - index.html
+   - sw.js
+3. Upload as new files:
+   - social-auth.js
+   - social-auth.css
+4. Commit the changes to the main branch.
+5. Wait for GitHub Pages deployment, then open the app in a private/incognito browser window or clear the site's cache.
 
-ข้อควรระวัง:
-- การ migrate จะเขียนทับ Daily Itinerary และ Destination Pins ด้วยชุดข้อมูลในไฟล์นี้
-- ข้อมูล Journal/รูปภาพ/Tickets/Expenses/Packing ไม่ได้ถูกตั้งใจลบ
-- Shui Guo Tangquan ยังเป็นพิกัดโดยประมาณจนกว่าจะยืนยันสาขา
-- Beijing Zoo เป็นจุดทางเลือก ไม่ใช่กิจกรรมหลัก
-- รายการงาน Destination Club วันที่ 1 ม.ค. 2027 ยังต้องยืนยันกับสถานที่
+BEHAVIOUR:
+- Memories tab shows account sign-in/sign-up if signed out.
+- Registration uses email/password and asks for email confirmation.
+- New profile is private by default (created by the database trigger).
+- New posts default to Private; Public posts are visible to signed-in members.
+- Email is not copied into the public profiles table or shown in the feed.
+- Existing on-device memories remain in IndexedDB and are still accessible using the "Memories on this device" link.
+- Profile editing, avatar upload, posting photos, likes, comments and saved posts are included in this initial UI.
+
+KNOWN LIMITATIONS / REQUIRED NEXT WORK:
+- This is an initial integration; test with disposable accounts before real use.
+- Supabase default email delivery may be rate-limited; configure custom SMTP before public launch.
+- The SQL schema as currently installed does not yet include a dedicated safe public author display view. For privacy, feed author labels are generic ("Beijing Journey member").
+- The current SQL Storage policies use user_id/post_id/filename paths as required.
+- Private Storage media is displayed through short-lived signed URLs for signed-in members.
+- The app requires internet access for Supabase authentication and feed features.
+- Before production use, we must run two-account access tests, password reset/confirmation tests, storage authorization tests, and inspect browser console errors.
+- Do not delete the existing IndexedDB or localStorage data.

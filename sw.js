@@ -1,10 +1,10 @@
-const CACHE="beijing-journey-itinerary-2026-12-24-v4";
+const CACHE="beijing-journey-supabase-social-v1";
 const CORE=[
  "./","./index.html","./styles.css","./v2.css","./v3.css","./v4.css","./v6.css","./v7.css",
- "./hsk-vocabulary.css","./phrasebook-4lang.css","./app.js","./v2.js","./v3.js","./v4.js",
- "./v6.js","./v7.js","./v7.2.js","./hsk-vocab-data.js","./hsk-vocabulary.js",
- "./phrasebook-4lang-data.js","./phrasebook-4lang.js","./itinerary-update.js",
- "./manifest.webmanifest","./logo.svg","./icon.svg"
+ "./hsk-vocabulary.css","./phrasebook-4lang.css","./social-auth.css",
+ "./app.js","./v2.js","./v3.js","./v4.js","./v6.js","./v7.js","./v7.2.js",
+ "./hsk-vocab-data.js","./hsk-vocabulary.js","./phrasebook-4lang-data.js","./phrasebook-4lang.js",
+ "./social-auth.js","./itinerary-update.js","./manifest.webmanifest","./logo.svg","./icon.svg"
 ];
 self.addEventListener("install",event=>event.waitUntil(
  caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())
