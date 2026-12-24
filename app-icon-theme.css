@@ -1,0 +1,7 @@
+/* App icon / Memories navigation polish */
+.bottom-nav [data-tab="journal"] .nav-memory-icon{
+  width:28px;height:25px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--bj-wine,#a52632);
+}
+.bottom-nav [data-tab="journal"].active .nav-memory-icon{color:#fff}
+.bottom-nav [data-tab="journal"] .nav-memory-icon svg{display:block}

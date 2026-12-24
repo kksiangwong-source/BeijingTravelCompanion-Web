@@ -1,11 +1,13 @@
-const CACHE="beijing-journey-social-video-delete-v2";
+const CACHE="beijing-journey-app-icon-v3";
 const CORE=[
  "./","./index.html","./styles.css","./v2.css","./v3.css","./v4.css","./v6.css","./v7.css",
  "./hsk-vocabulary.css","./phrasebook-4lang.css","./social-auth.css","./premium-red-theme.css","./more-dashboard.css",
+ "./travel-memory-ui.css","./visual-theme-fix.css","./app-icon-theme.css",
  "./app.js","./v2.js","./v3.js","./v4.js","./v6.js","./v7.js","./v7.2.js",
  "./hsk-vocab-data.js","./hsk-vocabulary.js","./phrasebook-4lang-data.js","./phrasebook-4lang.js",
- "./social-auth.js","./more-dashboard.js","./itinerary-update.js","./manifest.webmanifest","./logo.svg","./icon.svg",
- "./more-header-art.webp","./more-footer-art.webp"
+ "./social-auth.js","./more-dashboard.js","./itinerary-update.js","./travel-memory-enhancements.js",
+ "./manifest.webmanifest","./logo.svg","./icon.svg","./icon-192.png","./icon-512.png","./apple-touch-icon.png",
+ "./beijing-journey-logo.png","./more-header-art.webp","./more-footer-art.webp"
 ];
 self.addEventListener("install",event=>event.waitUntil(
  caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())
