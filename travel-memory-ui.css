@@ -1,0 +1,128 @@
+/* Beijing Journey — unified visual refresh inspired by the More dashboard */
+:root{
+  --bj-porcelain:#fff;
+  --bj-ivory:#f7f6f5;
+  --bj-wine:#a52632;
+  --bj-wine-dark:#84202a;
+  --bj-champagne:#b99a68;
+  --bj-ink:#282326;
+  --bj-muted:#777176;
+  --bj-border:#eee8e6;
+  --bj-shadow:0 12px 32px rgba(54,31,34,.075);
+}
+
+/* Shared page canvas, cards, headings and controls */
+body{background:var(--bj-ivory)}
+#view{color:var(--bj-ink)}
+#view .section-head{align-items:center;gap:12px;margin:24px 2px 13px}
+#view .section-head h2{color:var(--bj-ink);font-weight:780;letter-spacing:-.025em}
+#view .card,#view .stat,#view .item,#view .empty,#view .quick{
+  border:1px solid var(--bj-border);border-radius:20px;background:rgba(255,255,255,.96);
+  box-shadow:var(--bj-shadow)
+}
+#view .btn:not(.ghost){background:var(--bj-wine);border-color:var(--bj-wine);border-radius:13px}
+#view .btn.ghost,#view .btn.secondary{border-radius:13px}
+#view input,#view select,#view textarea,#modalRoot input,#modalRoot select,#modalRoot textarea{
+  border-radius:13px
+}
+
+/* More-like editorial hero treatment across main destinations */
+#view .hero{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:0 0 28px 28px;
+  min-height:260px;padding:30px 24px 25px;
+  background:linear-gradient(105deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.91) 43%,rgba(255,255,255,.18) 100%),
+    url("more-header-art.webp") right center/cover no-repeat;
+  border:1px solid #f0e9e6;box-shadow:var(--bj-shadow)
+}
+#view .hero:after{
+  content:"";position:absolute;z-index:-1;right:0;bottom:0;width:42%;height:100%;
+  background:url("more-footer-art.webp") right bottom/contain no-repeat;opacity:.55;pointer-events:none
+}
+#view .hero h1{max-width:65%;font-family:Georgia,serif;color:var(--bj-wine-dark);font-size:clamp(27px,4vw,42px)}
+#view .hero p{max-width:65%;color:#655d60}
+#view .countdown{position:relative;z-index:1;max-width:560px}
+#view .count{border:1px solid rgba(165,38,50,.12);border-radius:15px;background:rgba(255,255,255,.82);box-shadow:0 5px 18px rgba(64,35,35,.06)}
+#view .quick-grid{gap:12px}
+#view .quick{min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:15px}
+#view .quick span{font-size:27px;color:var(--bj-wine)}
+#view .quick small{font-weight:700;color:var(--bj-ink)}
+
+/* Plan, Explore and Memories get a consistent visual banner and image proportions */
+#view:has(.day-tabs)>.section-head:first-child,
+#view:has(.timeline)>.section-head:first-child,
+#view:has(.mapframe)>.section-head:first-child,
+#view:has(.journal)>.section-head:first-child{
+  position:relative;isolation:isolate;overflow:hidden;min-height:112px;padding:22px 20px;
+  border:1px solid var(--bj-border);border-radius:22px;background:
+    linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.88) 58%,rgba(255,255,255,.24) 100%),
+    url("more-header-art.webp") center 48%/cover no-repeat;box-shadow:var(--bj-shadow)
+}
+#view .day-tabs{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+#view .day-tabs button{flex:0 0 auto;border-radius:14px;border:1px solid var(--bj-border);background:#fff;padding:11px 14px}
+#view .day-tabs button.active{background:var(--bj-wine);color:#fff;border-color:var(--bj-wine)}
+#view .timeline{gap:14px}
+#view .item{padding:18px}
+#view .mapframe{width:100%;height:clamp(300px,52vw,520px);border:0;border-radius:22px;box-shadow:var(--bj-shadow)}
+#view img,#view video{max-width:100%}
+#view .photo-grid img,#view .gallery img,#view .journal-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+#view .photo-grid,#view .gallery,#view .journal-grid{gap:12px}
+
+/* New Post: friendly Travel Memories Composer */
+#modalRoot:has(#bjSocialForm) .modal,
+#modalRoot .modal:has(#bjSocialForm){
+  width:min(100% - 22px,620px);max-width:620px;padding:0;overflow:hidden;
+  border:1px solid #eee6e3;border-radius:26px;background:#fff;box-shadow:0 22px 70px rgba(30,18,20,.22)
+}
+#modalRoot:has(#bjSocialForm) .modal-head{
+  padding:20px 22px 14px;border-bottom:1px solid #f1ebea;background:
+  linear-gradient(90deg,#fff 0%,#fff 68%,rgba(255,255,255,.45) 100%),url("more-header-art.webp") right 42%/auto 145% no-repeat
+}
+#bjSocialForm.bj-memory-composer{padding:16px 22px 22px;max-height:min(76vh,760px);overflow:auto}
+#bjSocialForm.bj-memory-composer .bj-field{margin:14px 0 18px;gap:8px;color:#5e575b;font-size:13px;font-weight:700}
+#bjSocialForm.bj-memory-composer .bj-field input,
+#bjSocialForm.bj-memory-composer .bj-field textarea,
+#bjSocialForm.bj-memory-composer .bj-field select{
+  min-height:48px;padding:13px 15px;border:1px solid #e9e2e0;border-radius:15px;background:#fff;color:#292326;font-size:14px
+}
+#bjSocialForm.bj-memory-composer .bj-field textarea{min-height:105px;resize:vertical}
+#bjSocialForm .bj-composer-caption{order:2}
+#bjSocialForm .bj-composer-location{order:3}
+#bjSocialForm .bj-composer-date{order:4}
+#bjSocialForm .bj-composer-visibility{order:5}
+#bjSocialForm .bj-composer-media{order:1}
+#bjSocialForm{display:flex;flex-direction:column}
+#bjSocialForm .bj-composer-media>input{display:none}
+#bjSocialForm .bj-media-picker{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  min-height:164px;padding:20px;border:1.5px dashed #d9c7c3;border-radius:20px;
+  background:linear-gradient(145deg,#fff 0%,#fbf6f4 100%);text-align:center;color:var(--bj-ink);cursor:pointer
+}
+#bjSocialForm .bj-media-picker-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#f5e7e5;color:var(--bj-wine);font-size:30px}
+#bjSocialForm .bj-media-picker b{font-size:15px}
+#bjSocialForm .bj-media-picker small,#bjSocialForm .bj-media-picker-types{font-size:11px;color:var(--bj-muted)}
+#bjSocialForm .bj-media-picker input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#bjSocialForm .bj-media-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px;margin-top:10px}
+#bjSocialForm .bj-preview-item{min-width:0;border:1px solid var(--bj-border);border-radius:13px;overflow:hidden;background:#fff}
+#bjSocialForm .bj-preview-item img,#bjSocialForm .bj-preview-item video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#171717}
+#bjSocialForm .bj-preview-item small{display:block;padding:6px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bj-muted)}
+#bjSocialForm .bj-gps-button{
+  display:flex;align-items:center;gap:12px;width:100%;margin-top:9px;padding:12px 14px;
+  border:1px solid #eadfdd;border-radius:15px;background:#fff;text-align:left;color:var(--bj-wine);cursor:pointer
+}
+#bjSocialForm .bj-gps-button>span:first-child{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;background:#f8eaea;font-size:24px}
+#bjSocialForm .bj-gps-button b,#bjSocialForm .bj-gps-button small{display:block}
+#bjSocialForm .bj-gps-button b{font-size:13px}
+#bjSocialForm .bj-gps-button small{margin-top:3px;font-size:11px;color:var(--bj-muted);font-weight:500}
+#bjSocialForm .bj-gps-button:disabled{opacity:.6;cursor:wait}
+#bjSocialForm .bj-gps-status{margin-top:7px;font-size:11px;line-height:1.5;color:#756b6e}
+#bjSocialForm .bj-gps-status.is-success{color:#28734d}
+#bjSocialForm .bj-share-memory{order:6;width:100%;min-height:52px;margin-top:10px;border-radius:16px;background:var(--bj-wine);font-size:15px;box-shadow:0 8px 18px rgba(165,38,50,.18)}
+#bjSocialForm .bj-upload-hint{order:7;font-size:11px;color:#82787b;text-align:center}
+@media(max-width:600px){
+  #view .hero{min-height:235px;padding:24px 17px;background-position:58% center}
+  #view .hero h1,#view .hero p{max-width:78%}
+  #view:has(.day-tabs)>.section-head:first-child,#view:has(.mapframe)>.section-head:first-child{min-height:98px;padding:17px}
+  #modalRoot:has(#bjSocialForm) .modal{width:calc(100% - 14px);max-height:calc(100dvh - 18px);border-radius:22px}
+  #bjSocialForm.bj-memory-composer{padding:12px 15px 18px;max-height:calc(100dvh - 105px)}
+  #bjSocialForm .bj-media-picker{min-height:140px}
+}
