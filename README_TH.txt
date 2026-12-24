@@ -1,27 +1,29 @@
-BEIJING JOURNEY — ITINERARY UPDATE v3 (COMPLETE FILES)
+BEIJING JOURNEY — ITINERARY UPDATE v4 (FORCE MIGRATION)
 
-This package fixes the incomplete v2 patch by including complete replacement files:
-- index.html
-- sw.js
-- itinerary-update.js
+เหตุผลที่ทำ v4:
+- v3 อัปโหลดไฟล์หลักขึ้น GitHub แล้ว แต่หน้าจอยังแสดงแผนเดิม
+- v4 เปลี่ยน Migration Revision จาก r1 เป็น r2 เพื่อให้แอปนำข้อมูล itinerary ชุดใหม่เข้าอีกครั้ง
+- เปลี่ยน Service Worker cache เป็น v4 เพื่อบังคับสร้าง cache ใหม่
 
-INSTALLATION (GitHub repository root)
-1. Back up your current trip data first. The itinerary migration replaces the Daily Itinerary and destination pins. Other local data such as journal/media, tickets, expenses and packing is intended to remain untouched.
-2. Open your repository: https://github.com/kksiangwong-source/BeijingTravelCompanion-Web
-3. Upload these three files to the repository root and choose Replace files:
-   - index.html
-   - sw.js
-   - itinerary-update.js
-4. Commit the changes to the main branch.
-5. Wait for GitHub Pages deployment to finish.
-6. On your iPhone/desktop, fully close the installed app/browser tab, reopen the website, then refresh. If the old version remains, clear the site's cached website data/service worker and reopen.
+ติดตั้ง:
+1. สำรองข้อมูลแอปก่อน โดยเฉพาะ Daily Itinerary และ Destination Pins
+2. แตก ZIP นี้
+3. อัปโหลดไฟล์ 3 ไฟล์ในโฟลเดอร์ ZIP ไปยัง repository root และ Replace:
+   index.html
+   sw.js
+   itinerary-update.js
+4. Commit changes แล้วรอ GitHub Pages deploy สำเร็จ
+5. ปิดแท็บ/แอป Beijing Journey ให้หมด แล้วเปิด URL ใหม่
+6. เปิด Plan > Daily Itinerary ตรวจสอบวันที่ 29 ธ.ค. ว่ามีกิจกรรมหรือไม่
 
-IMPORTANT
-- Do not upload index.html.patch.txt or sw.js.patch.txt from the old package; this v3 package contains full files.
-- The new service-worker cache name forces the browser to install a fresh cache.
-- Leaflet is loaded before itinerary-update.js.
-- The map uses OpenStreetMap tiles and requires an internet connection.
-- Shui Guo Tangquan pin remains approximate until the exact branch is confirmed.
-- Beijing Zoo is optional and is not in the main daily schedule.
-- Destination Club event lineup for 1 Jan 2027 is not confirmed.
-- The one-time migration replaces the itinerary and destination pins. Back up any manual edits to those two sections before installing.
+หากยังเห็นข้อมูลเดิม:
+- เปิดเว็บไซต์ผ่าน browser ปกติ ไม่ใช่ไอคอน PWA ที่ติดตั้งไว้ก่อน
+- ทดลองเปิด Private/Incognito window
+- ถ้าในหน้าต่างส่วนตัวแสดงข้อมูลใหม่ แปลว่าเครื่องเดิมยังเก็บข้อมูล localStorage หรือ service worker เก่าไว้
+
+ข้อควรระวัง:
+- การ migrate จะเขียนทับ Daily Itinerary และ Destination Pins ด้วยชุดข้อมูลในไฟล์นี้
+- ข้อมูล Journal/รูปภาพ/Tickets/Expenses/Packing ไม่ได้ถูกตั้งใจลบ
+- Shui Guo Tangquan ยังเป็นพิกัดโดยประมาณจนกว่าจะยืนยันสาขา
+- Beijing Zoo เป็นจุดทางเลือก ไม่ใช่กิจกรรมหลัก
+- รายการงาน Destination Club วันที่ 1 ม.ค. 2027 ยังต้องยืนยันกับสถานที่
