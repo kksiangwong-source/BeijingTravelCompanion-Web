@@ -1,4 +1,4 @@
-const CACHE="beijing-journey-itinerary-2026-12-24-v3";
+const CACHE="beijing-journey-itinerary-2026-12-24-v4";
 const CORE=[
  "./","./index.html","./styles.css","./v2.css","./v3.css","./v4.css","./v6.css","./v7.css",
  "./hsk-vocabulary.css","./phrasebook-4lang.css","./app.js","./v2.js","./v3.js","./v4.js",
