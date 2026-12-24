@@ -1,6 +1,10 @@
-<!-- 1) Add this inside <head>, before </head> -->
+แก้ index.html ดังนี้
+
+1) เพิ่มใน <head> ก่อน </head>:
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-<!-- 2) Add these at the end of <body>, AFTER all existing app scripts and BEFORE itinerary-update.js -->
+2) เพิ่มท้าย <body> หลัง script เดิมทั้งหมด (หลัง phrasebook-4lang.js) แต่ก่อน </body>:
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="itinerary-update.js"></script>
+
+ห้ามวาง itinerary-update.js ก่อน app.js / v2-v7.2 scripts

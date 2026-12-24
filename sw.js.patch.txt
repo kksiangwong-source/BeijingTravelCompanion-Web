@@ -1,4 +1,7 @@
-// Change the existing CACHE constant to a new version so browsers refresh the app shell:
-const CACHE="beijing-journey-itinerary-2026-12-24-1";
-// Add this file to the CORE array:
-"./itinerary-update.js",
+ใน sw.js ให้เปลี่ยนบรรทัดแรกเป็น:
+const CACHE="beijing-journey-itinerary-2026-12-24-2";
+
+และเพิ่ม "./itinerary-update.js" ใน CORE array
+
+ตัวอย่าง:
+const CORE=["./","./index.html", ... ,"./phrasebook-4lang.js","./itinerary-update.js"];

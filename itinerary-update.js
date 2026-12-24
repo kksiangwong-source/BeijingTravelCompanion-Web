@@ -159,7 +159,7 @@
     return '<div class="section-head"><div><div class="eyebrow">EXPLORE & NAVIGATE</div><h2>Interactive Travel Map</h2></div><button class="btn smallbtn" data-action="addDestination">＋ เพิ่ม pin</button></div><p class="small muted">แผนที่มีหมุดทุกสถานที่ในแผนการเดินทาง · เลือกดูตามวันและแตะชื่อสถานที่เพื่อซูม</p><div class="bj-map-tools"><select id="bjMapDayFilter">'+opts+'</select><span class="small muted">'+pins.length+' pins</span></div><div id="bjTripMap" role="application" aria-label="Beijing itinerary map"></div><div class="bj-map-note">หมายเหตุ: พิกัด Shui Guo Tangquan เป็นตำแหน่งโดยประมาณจนกว่าจะยืนยันสาขา; Beijing Zoo เป็นสถานที่ทางเลือกเท่านั้น.</div><div class="section-head"><h2>สถานที่ทั้งหมด ('+pins.length+')</h2></div><div id="bjMapPinList" class="bj-map-list">'+cards+'</div>';
   }
   function migrate(){
-    if(!window.state||localStorage.getItem("beijingItineraryRevision")===REV)return;
+    if(typeof state==="undefined"||localStorage.getItem("beijingItineraryRevision")===REV)return;
     state.days=D.map(d=>({date:d[0],title:d[1],items:d[2].map(x=>({time:x[0],end:x[1],name:x[2],desc:x[3],transport:"Metro / taxi — confirm route",status:"planned",cost:0,notes:""}))}));
     state.destinations=DEST.map(p=>Object.assign({},p));
     state.startDate="2026-12-28";state.endDate="2027-01-03";
@@ -168,10 +168,10 @@
     localStorage.setItem("beijingItineraryRevision",REV);
   }
   function init(){
-    if(!window.state||!window.$)return false;
+    if(typeof state==="undefined"||typeof $!=="function"||typeof save!=="function")return false;
     migrate();
     window.mapView=mapView;
-    if(typeof window.render==="function"&&document.getElementById("view"))window.render();
+    if(typeof render==="function"&&document.getElementById("view"))render();
     return true;
   }
   let n=0;const t=setInterval(()=>{n++;if(init()||n>120)clearInterval(t);},100);
