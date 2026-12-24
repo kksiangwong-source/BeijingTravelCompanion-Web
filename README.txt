@@ -1,26 +1,10 @@
-BEIJING JOURNEY — HSK FULL DATA PATCH
+# Beijing Journey — Itinerary Update
 
-Replace these existing repository files:
-- hsk-vocab-data.js
-- hsk-vocabulary.js
-- sw.js
+## Files
+- `itinerary-update.js` — one-time itinerary migration + interactive Leaflet map with numbered pins and day filter.
+- `index.html.patch.txt` — exact script tag to add after existing app scripts.
+- `sw.js.patch.txt` — service-worker cache version update.
+- `GITHUB_UPDATE_GUIDE_TH.md` — upload steps in Thai.
 
-Do NOT upload the ZIP itself into the website root and do NOT replace index.html.
-The existing index.html already loads these three files.
-
-Dataset: HearMandarin HSK 3.0 Word List Dataset
-Attribution: HearMandarin (https://hearmandarin.com)
-Homepage: https://hearmandarin.com/datasets/
-License: CC BY 4.0
-License URL: https://creativecommons.org/licenses/by/4.0/
-Source described by dataset: Official 2025 HSK 3.0 exam syllabus word list and 2015 HSK 2.0 word list.
-Dataset metadata/version are preserved in window.BJ_HSK_META.
-
-This patch maps all 11,147 source entries to the app's HSK data format.
-Fields include simplified Chinese, traditional Chinese, Pinyin, English gloss,
-part of speech, HSK 3.0 band/sequence, and HSK 2.0 level when present.
-Thai translations are not supplied by the source and are therefore not fabricated.
-
-The app UI supports search by Chinese/traditional/Pinyin/English/POS, HSK bands,
-favorites, and Chinese speech synthesis. It shows up to 300 matches at a time;
-narrow the search to browse larger result sets.
+## Important
+This update replaces the default itinerary and destination pins once, using a migration marker in localStorage. It preserves journal, photo/ticket IndexedDB stores, expenses, packing, app preferences and other user data. Back up current trip data before applying. The Shui Guo Tangquan pin is approximate until the exact branch is confirmed. Beijing Zoo is optional and not part of the main itinerary. Venue lineup at Destination Club for 1 Jan 2027 is not confirmed.

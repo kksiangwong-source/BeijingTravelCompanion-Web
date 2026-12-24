@@ -1,0 +1,6 @@
+<!-- 1) Add this inside <head>, before </head> -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<!-- 2) Add these at the end of <body>, AFTER all existing app scripts and BEFORE itinerary-update.js -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="itinerary-update.js"></script>

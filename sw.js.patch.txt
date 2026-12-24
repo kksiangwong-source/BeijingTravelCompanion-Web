@@ -1,0 +1,4 @@
+// Change the existing CACHE constant to a new version so browsers refresh the app shell:
+const CACHE="beijing-journey-itinerary-2026-12-24-1";
+// Add this file to the CORE array:
+"./itinerary-update.js",
