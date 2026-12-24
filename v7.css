@@ -1,14 +1,48 @@
-/* V7 modal language and Memories delete controls */
-.v7-memory-actions{display:flex;justify-content:flex-end;margin-top:8px}
-.v7-delete-entry{border-color:var(--bj-line,#444)!important;color:var(--bj-gold,#d5b477)!important}
-.bj-thumb{position:relative}
-.v7-photo-delete{position:absolute;top:6px;right:6px;z-index:5;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#8e2631;color:#fff;border:1px solid #fff9;font-size:21px;font-weight:700;line-height:1;box-shadow:0 2px 8px #0008;cursor:pointer}
-.v7-photo-delete:focus-visible{outline:3px solid var(--bj-gold,#d5b477);outline-offset:2px}
-#modalRoot .modal{max-height:calc(100dvh - 36px);overflow:auto}
-#modalRoot .modal-head h2{overflow-wrap:anywhere}
+/* Beijing Journey V7.1 — compact, balanced Memories delete control.
+   High-specificity overrides neutralize inherited button/span styles from earlier themes. */
+.bj-gallery .bj-thumb{position:relative!important}
+.bj-gallery .bj-thumb .v7-photo-delete{
+  position:absolute!important;
+  top:7px!important;
+  right:7px!important;
+  z-index:8!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:29px!important;
+  min-width:29px!important;
+  max-width:29px!important;
+  height:29px!important;
+  min-height:29px!important;
+  max-height:29px!important;
+  padding:0!important;
+  margin:0!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:50%!important;
+  background:rgba(139,35,47,.94)!important;
+  color:#fff!important;
+  font-family:Arial,sans-serif!important;
+  font-size:20px!important;
+  font-weight:500!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+  text-indent:0!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.32)!important;
+  cursor:pointer!important;
+  transform:none!important;
+  opacity:1!important;
+}
+.bj-gallery .bj-thumb .v7-photo-delete:active{transform:scale(.94)!important}
+.bj-gallery .bj-thumb .v7-photo-delete:focus-visible{
+  outline:2px solid var(--bj-gold,#d5b477)!important;
+  outline-offset:2px!important;
+}
 @media(max-width:480px){
- #modalRoot .modal{width:min(94vw,520px);max-height:calc(100dvh - 28px);padding:16px}
- #modalRoot .field label{font-size:13px}
- #modalRoot .btn{min-height:42px}
- .v7-photo-delete{width:30px;height:30px}
+ .bj-gallery .bj-thumb .v7-photo-delete{
+  width:29px!important;min-width:29px!important;max-width:29px!important;
+  height:29px!important;min-height:29px!important;max-height:29px!important;
+  font-size:20px!important;top:7px!important;right:7px!important;
+ }
 }
