@@ -1,35 +1,23 @@
-BEIJING JOURNEY — VISUAL REFRESH V1.1 (FIXED INSTALL)
-=====================================================
+BEIJING JOURNEY — THEME COLOR FIX
 
-WHY THE FIRST ZIP DID NOT CHANGE THE SCREEN
-The new CSS and JavaScript were not referenced from index.html. This package includes
-an updated index.html that loads both files in the correct order.
+This package fixes legacy navy/blue styling visible in the supplied screen recording:
+- Ticket Wallet / Travel Insurance / Packing List shortcut cards
+- Flight detail accents
+- Itinerary time/status chips
+- Day tabs and focus accents
 
-FILES
------
-index.html                       Replace the existing repository-root index.html.
-travel-memory-ui.css             Add to repository root.
-travel-memory-enhancements.js    Add to repository root.
+Upload to the repository root:
+1) Replace index.html with the included version.
+2) Add visual-theme-fix.css beside index.html.
 
-INSTALL ON GITHUB
------------------
-1. Extract this ZIP.
-2. In your repository root (same level as app.js and social-auth.js), upload all 3 files.
-3. Replace the existing index.html when GitHub asks.
-4. Commit to main.
-5. Open the published app and hard-refresh (Ctrl+Shift+R). On iPhone, close the installed
-   PWA/browser tab completely and reopen it. If it still shows the old version, clear
-   the website data/cache for the GitHub Pages site.
+Keep existing files:
+- travel-memory-ui.css
+- travel-memory-enhancements.js
+- social-auth.js / social-auth.css
+- all other app files
 
-ORDER IS IMPORTANT
-------------------
-index.html loads travel-memory-ui.css after more-dashboard.css.
-index.html loads travel-memory-enhancements.js after social-auth.js.
+The included index.html preserves the previously added Visual Refresh CSS and JS and loads
+visual-theme-fix.css last so the burgundy theme overrides legacy navy rules.
 
-SAFETY
-------
-- This does not replace social-auth.js or social-auth.css.
-- This does not change Supabase schema or policies.
-- GPS requires HTTPS and user permission.
-- Reverse geocoding requires internet access; the location field remains editable.
-- Test with a non-sensitive test post before normal use.
+Commit to main. Then close the PWA/browser tab completely and reopen the site.
+If it still shows old colors, clear site data/cache for the GitHub Pages website.

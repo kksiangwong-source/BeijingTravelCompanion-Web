@@ -1,0 +1,84 @@
+/* Beijing Journey — Burgundy / Porcelain theme correction
+   Load this AFTER all other theme and component stylesheets. */
+:root{
+  --bj-wine:#a52632;
+  --bj-wine-deep:#84202a;
+  --bj-champagne:#b99a68;
+  --bj-porcelain:#fff;
+  --bj-ivory:#f7f6f5;
+  --bj-ink:#282326;
+  --bj-muted:#77747a;
+  --bj-border:#e9e5e4;
+}
+
+/* Legacy V3 navy shortcut cards (Ticket Wallet, Insurance, Packing, etc.) */
+#view .v2-shortcut{
+  background:linear-gradient(145deg,#fff 0%,#fbf6f4 100%)!important;
+  border:1px solid #eadfdd!important;
+  color:var(--bj-ink)!important;
+  box-shadow:0 6px 18px rgba(52,25,29,.055)!important;
+}
+#view .v2-shortcut-icon{
+  background:#f8eaea!important;
+  color:var(--bj-wine)!important;
+  border:1px solid #f0dddd!important;
+}
+#view .v2-shortcut b{color:var(--bj-ink)!important}
+#view .v2-shortcut small{color:var(--bj-muted)!important}
+
+/* Flight / itinerary details */
+#view .v2-flight,
+#view .v2-flight strong{color:var(--bj-wine)!important}
+#view .v2-flight small{color:var(--bj-muted)!important}
+#view .v2-flight-mid{color:var(--bj-champagne)!important}
+#view .v2-next-time,
+#view .time{color:var(--bj-wine)!important}
+
+/* Status chips and day / navigation controls */
+#view .tag{
+  background:#f5eee5!important;
+  color:#8b6940!important;
+  border:1px solid #eadcc9!important;
+}
+#view .pill{
+  background:#f7eeee!important;
+  color:var(--bj-wine)!important;
+  border:1px solid #ecd6d8!important;
+}
+#view .day-tabs button,
+#view .subnav button{
+  background:#fff!important;
+  color:var(--bj-ink)!important;
+  border-color:var(--bj-border)!important;
+}
+#view .day-tabs button.active,
+#view .subnav button.active{
+  background:var(--bj-wine)!important;
+  color:#fff!important;
+  border-color:var(--bj-wine)!important;
+}
+
+/* Any leftover dark navy cards / buttons in the main content area */
+#view .quick,
+#view .stat,
+#view .card,
+#view .item{
+  color:var(--bj-ink);
+}
+#view .quick span,
+#view .v2-shortcut-icon,
+#view .v2-flight-mid{color:var(--bj-wine)!important}
+
+/* Remove legacy blue focus/selection accents; retain accessible champagne focus */
+#view button:focus-visible,
+#view a:focus-visible,
+#view input:focus-visible,
+#view select:focus-visible,
+#view textarea:focus-visible{
+  outline:2px solid rgba(185,154,104,.72)!important;
+  outline-offset:2px!important;
+}
+#view input[type="checkbox"],
+#view input[type="radio"]{accent-color:var(--bj-wine)!important}
+
+/* Keep maps and media natural; this is not a global image tint. */

@@ -21,8 +21,9 @@
 <link rel="stylesheet" href="social-auth.css">
 <link rel="stylesheet" href="premium-red-theme.css">
 <link rel="stylesheet" href="more-dashboard.css">
-<!-- Visual Refresh: keep AFTER existing styles so it can override them -->
 <link rel="stylesheet" href="travel-memory-ui.css">
+<!-- Final theme overrides must stay last -->
+<link rel="stylesheet" href="visual-theme-fix.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -60,7 +61,6 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="itinerary-update.js"></script>
 <script src="social-auth.js"></script>
-<!-- Visual Refresh: must load AFTER social-auth.js -->
 <script src="travel-memory-enhancements.js"></script>
 <script src="more-dashboard.js"></script>
 </body>
