@@ -1,48 +1,43 @@
-/* Beijing Journey V7.1 — compact, balanced Memories delete control.
-   High-specificity overrides neutralize inherited button/span styles from earlier themes. */
-.bj-gallery .bj-thumb{position:relative!important}
-.bj-gallery .bj-thumb .v7-photo-delete{
+/* V7.2 — isolated photo delete button; fully resets legacy/global button rules. */
+#journalList .bj-gallery .bj-thumb{position:relative!important}
+#journalList .bj-gallery .bj-thumb > button.v72-photo-delete{
+  all:unset!important;
   position:absolute!important;
-  top:7px!important;
-  right:7px!important;
-  z-index:8!important;
+  top:8px!important;
+  right:8px!important;
+  z-index:20!important;
   box-sizing:border-box!important;
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  min-height:34px!important;
+  max-width:34px!important;
+  max-height:34px!important;
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
-  width:29px!important;
-  min-width:29px!important;
-  max-width:29px!important;
-  height:29px!important;
-  min-height:29px!important;
-  max-height:29px!important;
+  border-radius:50%!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  background:#8b2634!important;
+  color:#fff!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:27px!important;
+  font-weight:400!important;
+  line-height:1!important;
   padding:0!important;
   margin:0!important;
-  border:1px solid rgba(255,255,255,.78)!important;
-  border-radius:50%!important;
-  background:rgba(139,35,47,.94)!important;
-  color:#fff!important;
-  font-family:Arial,sans-serif!important;
-  font-size:20px!important;
-  font-weight:500!important;
-  line-height:1!important;
-  letter-spacing:0!important;
   text-align:center!important;
-  text-indent:0!important;
-  box-shadow:0 2px 6px rgba(0,0,0,.32)!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.34)!important;
   cursor:pointer!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
   transform:none!important;
-  opacity:1!important;
 }
-.bj-gallery .bj-thumb .v7-photo-delete:active{transform:scale(.94)!important}
-.bj-gallery .bj-thumb .v7-photo-delete:focus-visible{
+#journalList .bj-gallery .bj-thumb > button.v72-photo-delete:active{
+  background:#6f1c28!important;
+  transform:scale(.94)!important;
+}
+#journalList .bj-gallery .bj-thumb > button.v72-photo-delete:focus-visible{
   outline:2px solid var(--bj-gold,#d5b477)!important;
   outline-offset:2px!important;
-}
-@media(max-width:480px){
- .bj-gallery .bj-thumb .v7-photo-delete{
-  width:29px!important;min-width:29px!important;max-width:29px!important;
-  height:29px!important;min-height:29px!important;max-height:29px!important;
-  font-size:20px!important;top:7px!important;right:7px!important;
- }
 }
