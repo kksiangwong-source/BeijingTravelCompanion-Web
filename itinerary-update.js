@@ -5,7 +5,7 @@
 */
 (function () {
   "use strict";
-  const REV = "beijing-itinerary-20261224-r1";
+  const REV = "beijing-itinerary-20261224-r2";
 
   const D = [
     ["2026-12-28","Arrival · Qianmen · Olympic Park",[
