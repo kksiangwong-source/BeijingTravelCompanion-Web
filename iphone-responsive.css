@@ -1,0 +1,199 @@
+/* Beijing Journey — iPhone-first responsive layout
+   Target: modern iPhone Pro sizes, including iPhone 16 Pro / 18 Pro.
+   Load this AFTER every other stylesheet. No fixed device dimensions. */
+
+:root{
+  --bj-safe-top: env(safe-area-inset-top, 0px);
+  --bj-safe-right: env(safe-area-inset-right, 0px);
+  --bj-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --bj-safe-left: env(safe-area-inset-left, 0px);
+  --bj-nav-height: 66px;
+  --bj-page-gutter: clamp(14px, 4vw, 24px);
+  --bj-content-width: 760px;
+}
+
+html{
+  width:100%;
+  min-height:100%;
+  overflow-x:clip;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-padding-top:calc(70px + var(--bj-safe-top));
+}
+body{
+  width:100%;
+  min-width:0;
+  min-height:100vh;
+  min-height:100dvh;
+  margin:0;
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.app-shell{
+  width:100%;
+  max-width:var(--bj-content-width);
+  min-height:100vh;
+  min-height:100dvh;
+  margin-inline:auto;
+  padding-bottom:calc(var(--bj-nav-height) + var(--bj-safe-bottom) + 10px);
+}
+.topbar{
+  min-height:calc(60px + var(--bj-safe-top));
+  height:auto;
+  padding-top:calc(7px + var(--bj-safe-top));
+  padding-right:max(var(--bj-page-gutter),var(--bj-safe-right));
+  padding-bottom:7px;
+  padding-left:max(var(--bj-page-gutter),var(--bj-safe-left));
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+.brand{min-width:0;max-width:calc(100% - 55px);gap:9px}
+.brand-copy{min-width:0}
+.brand-copy b,.brand-copy small{white-space:nowrap}
+.logo{width:42px;height:42px;object-fit:cover;flex:0 0 42px}
+.view{
+  width:100%;
+  min-width:0;
+  padding:clamp(14px,3.8vw,24px) var(--bj-page-gutter) 24px;
+  padding-left:max(var(--bj-page-gutter),var(--bj-safe-left));
+  padding-right:max(var(--bj-page-gutter),var(--bj-safe-right));
+}
+.view>*{min-width:0;max-width:100%}
+.view img,.view video,.view iframe,.view canvas{max-width:100%}
+.view button,.view a,.bottom-nav button{touch-action:manipulation}
+.view button,.view input,.view select,.view textarea{max-width:100%;min-width:0}
+.view input,.view select,.view textarea{font-size:16px}
+.view .grid,.view .quick-grid,.view .form-grid{min-width:0}
+.view .grid>* ,.view .quick-grid>* ,.view .form-grid>*{min-width:0}
+.view .mapframe{height:clamp(280px,48dvh,460px)}
+.view table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.view pre,.view code{max-width:100%;overflow-x:auto}
+.bottom-nav{
+  min-height:calc(var(--bj-nav-height) + var(--bj-safe-bottom));
+  height:auto;
+  padding-top:7px;
+  padding-bottom:calc(7px + var(--bj-safe-bottom));
+  padding-left:max(5px,var(--bj-safe-left));
+  padding-right:max(5px,var(--bj-safe-right));
+  position:fixed;
+  left:0;right:0;bottom:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+}
+.bottom-nav button{
+  min-width:0;
+  min-height:46px;
+  flex:1 1 0;
+  padding:4px 2px;
+  font-size:10px;
+  line-height:1.15;
+}
+.bottom-nav button span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:24px;
+  font-size:21px;
+  margin-bottom:3px;
+}
+#modalRoot{position:relative;z-index:60}
+.modal-backdrop{
+  padding-top:var(--bj-safe-top);
+  padding-bottom:var(--bj-safe-bottom);
+}
+.modal{
+  width:min(100%,650px);
+  max-height:calc(100dvh - var(--bj-safe-top) - var(--bj-safe-bottom) - 12px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:max(18px,var(--bj-safe-bottom));
+}
+.toast{bottom:calc(var(--bj-nav-height) + var(--bj-safe-bottom) + 12px)}
+#modalRoot:has(#bjSocialForm) .modal,
+#modalRoot .modal:has(#bjSocialForm){
+  max-height:calc(100dvh - var(--bj-safe-top) - var(--bj-safe-bottom) - 14px);
+}
+#bjSocialForm.bj-memory-composer{
+  max-height:calc(100dvh - var(--bj-safe-top) - var(--bj-safe-bottom) - 125px);
+  padding-bottom:max(18px,var(--bj-safe-bottom));
+}
+#view .hero{
+  width:100%;
+  background-position:center;
+  background-size:cover;
+}
+#view .photo-grid img,#view .gallery img,#view .journal-grid img{
+  width:100%;
+  height:auto;
+  aspect-ratio:4/5;
+  object-fit:cover;
+}
+#view .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#view .quick{min-width:0;overflow-wrap:anywhere}
+#view .day-tabs,#view .subnav{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+#view .day-tabs::-webkit-scrollbar,#view .subnav::-webkit-scrollbar{display:none}
+#view .day-tabs button,#view .subnav button{flex:0 0 auto}
+
+/* Compact iPhone Pro portrait layouts */
+@media (max-width:440px){
+  :root{--bj-page-gutter:15px;--bj-nav-height:63px}
+  .app-shell{max-width:none}
+  .topbar{min-height:calc(57px + var(--bj-safe-top))}
+  .logo{width:39px;height:39px;flex-basis:39px;border-radius:11px}
+  .brand{gap:8px}
+  .brand-copy b{font-size:11px;letter-spacing:1.25px}
+  .brand-copy small{font-size:8px;letter-spacing:1.05px}
+  .view{padding-top:14px;padding-bottom:18px}
+  #view .hero{min-height:218px;padding:22px 17px;border-radius:0 0 23px 23px}
+  #view .hero h1{font-size:clamp(24px,7vw,31px);max-width:78%;line-height:1.15}
+  #view .hero p{font-size:13px;max-width:78%;line-height:1.45}
+  #view .countdown{gap:6px;margin-top:16px}
+  #view .count{padding:8px 3px}
+  #view .count strong{font-size:clamp(18px,5.5vw,23px)}
+  #view .count small{font-size:8px}
+  #view .quick-grid{gap:8px}
+  #view .quick{min-height:88px;padding:10px 4px;border-radius:15px}
+  #view .quick span{font-size:23px}
+  #view .quick small{font-size:9px;line-height:1.25}
+  #view .section-head{margin:19px 1px 10px}
+  #view .card,#view .stat,#view .item{border-radius:17px}
+  #view .mapframe{height:clamp(260px,42dvh,390px);border-radius:17px}
+  .bottom-nav button{font-size:9px}
+  .bottom-nav button span{font-size:20px}
+  #modalRoot:has(#bjSocialForm) .modal,
+  #modalRoot .modal:has(#bjSocialForm){
+    width:calc(100% - 12px);
+    border-radius:21px 21px 15px 15px;
+    max-height:calc(100dvh - var(--bj-safe-top) - var(--bj-safe-bottom) - 10px);
+  }
+  #bjSocialForm.bj-memory-composer{
+    max-height:calc(100dvh - var(--bj-safe-top) - var(--bj-safe-bottom) - 112px);
+    padding:11px 14px max(16px,var(--bj-safe-bottom));
+  }
+  #bjSocialForm.bj-memory-composer .bj-field{margin:10px 0 13px}
+  #bjSocialForm .bj-media-picker{min-height:126px}
+}
+@media (max-width:360px){
+  :root{--bj-page-gutter:12px}
+  .brand-copy b{font-size:10px;letter-spacing:1px}
+  #view .quick-grid{gap:6px}
+  #view .quick small{font-size:8px}
+  #view .form-grid{grid-template-columns:1fr}
+}
+/* Landscape phones: avoid fixed panels hiding the page. */
+@media (orientation:landscape) and (max-height:500px){
+  .app-shell{padding-bottom:calc(56px + var(--bj-safe-bottom))}
+  .bottom-nav{--bj-nav-height:52px}
+  #view .hero{min-height:165px;padding:16px}
+  #view .mapframe{height:55dvh}
+  #modalRoot .modal{max-height:calc(100dvh - var(--bj-safe-top) - var(--bj-safe-bottom) - 8px)}
+}
+/* Larger phones/tablets still keep a readable centered column. */
+@media (min-width:700px){
+  .app-shell{max-width:900px}
+  .view{padding-left:28px;padding-right:28px}
+}

@@ -1,31 +1,24 @@
-BEIJING JOURNEY — BRAND ASSETS V1
-=================================
+BEIJING JOURNEY — iPHONE RESPONSIVE V1
+=====================================
 
-Chosen visual direction:
-1) Minimal Forbidden City emblem (image 1): app icon + compact header logo.
-2) Detailed Beijing Journey artwork (image 2): welcome / login / More hero artwork.
+ทำให้หน้าแอปปรับขนาดตามหน้าจอ iPhone รุ่น Pro โดยไม่ fix ขนาดเฉพาะรุ่น
+รองรับ iPhone 16 Pro / iPhone 18 Pro ในแนวตั้งและแนวนอน โดยใช้ viewport จริง
+และ safe-area ของ iOS (Dynamic Island / Home Indicator)
 
-FILES
------
-icon-192.png, icon-512.png, apple-touch-icon.png
-  iPhone Home Screen and PWA icon assets, based on image 1.
+ไฟล์ใน ZIP:
+1) index.html — ใช้แทน index.html เดิม
+2) iphone-responsive.css — เพิ่มไฟล์ใหม่ไว้ระดับเดียวกับ index.html
 
-beijing-journey-logo.png
-  Compact header logo, based on image 1. Replace the existing same-name file in GitHub.
+วิธีติดตั้ง:
+1. แตก ZIP
+2. GitHub Repository -> Add file -> Upload files
+3. อัปโหลด iphone-responsive.css และแทนที่ index.html ด้วยไฟล์ใน ZIP
+4. Commit changes
+5. เปิดเว็บใหม่บน iPhone; ปิด PWA จาก App Switcher แล้วเปิดอีกครั้ง
+6. หากยังเป็น layout เก่า ให้ล้าง Website Data/Cache ของ GitHub Pages แล้วเปิดใหม่
 
-beijing-journey-welcome-art.png
-  Detailed welcome artwork, based on image 2. Add this file to repository root.
-  It is an asset only; it is not automatically inserted into Welcome/Login/More pages.
-
-manifest.webmanifest
-  PWA icon configuration using PNG icons.
-
-INSTALL
--------
-- For a quick first step, upload and replace beijing-journey-logo.png in the repository root.
-- For PWA icons, upload icon-192.png, icon-512.png, apple-touch-icon.png and replace manifest.webmanifest.
-- Add beijing-journey-welcome-art.png. A later UI update is needed to place it in the Welcome/Login/More hero areas.
-- Do not replace index.html or sw.js with this asset pack; those need a coordinated update to ensure correct caching and markup.
-- iPhone Home Screen icon is cached: remove old shortcut and Add to Home Screen again after deployment.
-
-No user posts, login data, or Supabase tables are changed by these image assets.
+หมายเหตุ:
+- CSS ใหม่นี้ถูกเรียกหลัง stylesheet เดิมทั้งหมด เพื่อ override เฉพาะ layout/responsive
+- ไม่เปลี่ยน JavaScript, Supabase, ข้อมูลสมาชิก, โพสต์ หรือฐานข้อมูล
+- ไม่บังคับล็อกความสูงหน้าเว็บ เพราะเนื้อหาแต่ละหน้าไม่เท่ากัน ให้เลื่อนแนวตั้งได้ตามธรรมชาติ
+- ต้องทดสอบบนอุปกรณ์จริงเพื่อยืนยันการแสดงผลของ PWA, Safari และคีย์บอร์ด iOS
