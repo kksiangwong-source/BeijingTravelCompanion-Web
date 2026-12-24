@@ -57,3 +57,9 @@ For a correct countdown, enter an ISO-8601 departure datetime including the UTC 
 
 ## Weather update (v1.1)
 The Home dashboard now shows current temperature and conditions for Beijing and Bangkok, loaded from the Open-Meteo public forecast API. Internet access is required; weather is not guaranteed offline. Tap Refresh to request the latest values.
+
+
+## Forbidden City Cultural Guide (v4)
+- Added offline-first Forbidden City guide under More → 故宫 Guide.
+- Includes history, emperors and notable people, palace layout, halls, colors, symbols, imperial routes, architecture, Chinese vocabulary, stories and a knowledge quiz.
+- Search, expandable reading cards and Thai text-to-speech are included.
