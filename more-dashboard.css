@@ -1,0 +1,55 @@
+/* More dashboard — porcelain white, vermilion red, subtle Beijing illustration */
+body:has(.bj-more-page) .topbar{display:none!important}\n.bj-more-page{max-width:900px;margin:0 auto;padding:0 0 8px;color:#242124}
+.bj-more-brand-hero{height:190px;position:relative;overflow:hidden;display:flex;align-items:flex-start;padding:26px 18px 0;background:linear-gradient(180deg,#fff 0%,#fff 68%,rgba(255,255,255,.6) 100%);border-radius:0 0 22px 22px}
+.bj-more-brand-lockup{position:relative;z-index:2;display:flex;align-items:center;gap:14px}
+.bj-more-brand-mark{width:54px;height:54px;display:grid;place-items:center;background:#a52632;color:#f4d9a2;border-radius:14px;font-family:serif;font-size:29px;box-shadow:0 5px 14px rgba(100,24,31,.16)}
+.bj-more-brand-lockup b{display:block;font-family:Georgia,serif;letter-spacing:2px;color:#8f202b;font-size:19px}
+.bj-more-brand-lockup small{display:block;color:#b59a72;letter-spacing:3px;font-size:10px;margin-top:3px}
+.bj-more-temple{position:absolute;right:-3px;bottom:-4px;width:52%;height:155px;background-image:url("more-header-art.webp");background-position:center 44%;background-size:cover;opacity:.88;mask-image:linear-gradient(90deg,transparent 0%,#000 28%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%)}
+.bj-more-profile,.bj-more-card{background:rgba(255,255,255,.97);border:1px solid #f0eceb;border-radius:23px;box-shadow:0 7px 22px rgba(48,28,30,.075);margin:12px 14px 18px}
+.bj-more-profile{width:calc(100% - 28px);display:flex;align-items:center;gap:16px;text-align:left;padding:16px 18px;min-height:106px;color:#242124;cursor:pointer}
+.bj-more-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0d6b0,#9c2731);border:3px solid #c8a66f;color:#fff;font:700 22px Georgia,serif}
+.bj-more-profile-copy,.bj-more-copy{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1}
+.bj-more-profile-copy b{font-size:21px;color:#94232d}
+.bj-more-profile-copy small{font-size:14px;color:#68646a}
+.bj-more-chevron{color:#98232e;width:24px;flex:0 0 24px}
+.bj-more-chevron svg{width:24px;height:24px}
+.bj-more-card{padding:0 16px}
+.bj-more-row,.bj-more-language-row{display:flex;align-items:center;gap:16px;min-height:91px;padding:13px 3px;width:100%;background:transparent;border:0;color:#242124;text-align:left}
+.bj-more-row{cursor:pointer}
+.bj-more-row+.bj-more-row,.bj-more-language-row{border-top:1px solid #eee9e8}
+.bj-more-icon{width:66px;flex:0 0 66px;display:grid;place-items:center;color:#a52632}
+.bj-more-icon svg{width:43px;height:43px}
+.bj-more-copy b{font-size:19px;line-height:1.22;font-weight:750;color:#211f21}
+.bj-more-copy small{font-size:13px;line-height:1.35;color:#706b70}
+.bj-more-langs{display:flex;flex:0 0 auto;border:1px solid #e9e4e3;border-radius:13px;overflow:hidden;background:#fff}
+.bj-more-langs button{border:0;border-left:1px solid #eee9e8;background:#fff;color:#292629;padding:11px 13px;font-weight:650;font-size:14px}
+.bj-more-langs button:first-child{border-left:0}
+.bj-more-langs button.active{background:#a52632;color:#fff}
+.bj-more-about{margin-bottom:6px}
+.bj-more-footer-art{height:112px;margin-top:4px;background:url("more-footer-art.webp") center bottom/cover no-repeat;opacity:.85;pointer-events:none}
+.bj-more-back{display:inline-flex;align-items:center;border:1px solid #eadfdd;border-radius:12px;background:#fff;color:#a52632;padding:8px 13px;margin:8px 14px 14px;font-weight:650}
+.bj-about-modal{max-width:480px}
+@media(min-width:700px){
+ .bj-more-page{max-width:780px}
+ .bj-more-brand-hero{height:210px;padding-left:24px}
+ .bj-more-profile,.bj-more-card{margin-left:20px;margin-right:20px}
+ .bj-more-profile{width:calc(100% - 40px)}
+ .bj-more-copy b{font-size:20px}
+}
+@media(max-width:430px){
+ .bj-more-brand-hero{height:158px;padding:20px 15px 0}
+ .bj-more-brand-mark{width:48px;height:48px}
+ .bj-more-brand-lockup b{font-size:16px}
+ .bj-more-temple{height:125px;width:57%}
+ .bj-more-profile{min-height:88px;padding:12px 14px;gap:12px}
+ .bj-more-avatar{width:64px;height:64px;flex-basis:64px}
+ .bj-more-profile-copy b{font-size:18px}
+ .bj-more-row,.bj-more-language-row{min-height:82px;gap:10px}
+ .bj-more-icon{width:52px;flex-basis:52px}
+ .bj-more-icon svg{width:36px;height:36px}
+ .bj-more-copy b{font-size:16px}
+ .bj-more-copy small{font-size:11px}
+ .bj-more-langs button{padding:9px 9px;font-size:12px}
+ .bj-more-footer-art{height:85px}
+}
