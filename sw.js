@@ -1,4 +1,4 @@
-const CACHE="beijing-journey-more-dashboard-v1";
+const CACHE="beijing-journey-social-video-delete-v2";
 const CORE=[
  "./","./index.html","./styles.css","./v2.css","./v3.css","./v4.css","./v6.css","./v7.css",
  "./hsk-vocabulary.css","./phrasebook-4lang.css","./social-auth.css","./premium-red-theme.css","./more-dashboard.css",

@@ -1,0 +1,66 @@
+BEIJING JOURNEY — SOCIAL UPGRADE v2
+===================================
+
+สิ่งที่เพิ่มในแพ็กเกจนี้
+- โพสต์ภาพเดิม + วิดีโอ MP4 / MOV / WebM
+- ตรวจวิดีโอไม่เกิน 10 วินาที และไม่เกิน 25 MB ก่อนอัปโหลด (ตรวจใน browser)
+- แสดงวิดีโอใน Memories ด้วย player ของอุปกรณ์
+- ปุ่มลบโพสต์ แสดงเฉพาะเจ้าของโพสต์ และลบไฟล์แนบจาก Storage
+- ปุ่มลบบัญชี เรียก Supabase Edge Function ฝั่ง server
+- เปลี่ยน Service Worker cache version เพื่อให้โหลดไฟล์ใหม่
+
+ไฟล์ที่แก้ไข
+- social-auth.js
+- social-auth.css
+- sw.js
+- supabase/functions/delete-account/index.ts (ไฟล์ใหม่)
+
+สิ่งที่ตรวจสอบแล้วจากฐานข้อมูลในขั้นตอนก่อนหน้า
+- Bucket memories ถูกตั้งเป็น 25 MB และ MIME types รองรับ video/mp4, video/quicktime, video/webm แล้ว
+- มีตาราง post_media และ media_type เป็น text รองรับค่า image/video
+- ตาราง posts, post_media, post_comments, post_likes, saved_posts, profiles เปิด RLS ตามผลตรวจที่ผู้ใช้ส่ง
+- มี DELETE policy สำหรับ posts, post_media และ post_comments ตามผลตรวจที่ผู้ใช้ส่ง
+- Foreign key บางส่วนใช้ ON DELETE CASCADE ตามผลตรวจ แต่ Function นี้ลบข้อมูลที่เกี่ยวข้องโดยตรงด้วย
+
+ข้อสำคัญก่อนใช้งาน
+1. สำรอง repository และฐานข้อมูลก่อนอัปเดต
+2. อย่าอัปโหลดไฟล์นี้ทับทั้ง repository โดยไม่ตรวจ diff; ใช้เฉพาะไฟล์ที่ระบุด้านบน
+3. ระบบตรวจความยาววิดีโอ 10 วินาทีใน browser เท่านั้น ผู้ใช้ที่ดัดแปลง request อาจเลี่ยงได้ หากต้องบังคับจริงต้องทำ server-side media validation เพิ่ม
+4. ปุ่มลบบัญชีจะทำงานได้ต่อเมื่อ deploy Edge Function และตั้ง secret แล้วเท่านั้น
+5. ทดลองด้วยบัญชีทดสอบ ห้ามทดสอบลบบัญชีด้วยบัญชีหลัก
+
+วิธีอัปเดต GitHub
+- แตก ZIP
+- เปิด repository: kksiangwong-source/BeijingTravelCompanion-Web
+- อัปโหลด/แทนที่ social-auth.js, social-auth.css, sw.js
+- เพิ่มโฟลเดอร์ supabase/functions/delete-account/ พร้อม index.ts
+- Commit changes
+
+วิธี Deploy Edge Function (Windows PowerShell / Terminal)
+ต้องติดตั้ง Supabase CLI และ Docker หรือใช้ Supabase CLI ตามวิธีที่ Supabase รองรับในเครื่อง
+1) เปิด Terminal ในโฟลเดอร์ repository
+2) supabase login
+3) supabase link --project-ref wzlsnohrhljqxdnypjoj
+4) ตั้ง secret (จะให้ CLI ถามค่าได้โดยไม่ต้องใส่ key ในคำสั่ง):
+   supabase secrets set SUPABASE_URL=https://wzlsnohrhljqxdnypjoj.supabase.co
+   supabase secrets set SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
+5) supabase functions deploy delete-account
+
+SERVICE ROLE KEY
+- ห้ามส่งให้ ChatGPT, ห้ามใส่ใน JavaScript, ห้าม commit ลง GitHub
+- ใส่เฉพาะใน Supabase Function Secrets/CLI secrets เท่านั้น
+- หากไม่สะดวกใช้ CLI ให้หยุดก่อน อย่าวาง service role key ใน SQL Editor หรือไฟล์เว็บ
+
+ทดสอบหลัง deploy
+1) ใช้บัญชีทดสอบโพสต์รูปภาพ
+2) ใช้วิดีโอสั้น 5–10 วินาที ขนาดไม่เกิน 25 MB
+3) ทดลองวิดีโอ 11 วินาที ต้องถูกปฏิเสธในหน้าเว็บ
+4) ทดลองลบโพสต์ทดสอบ แล้วตรวจว่าโพสต์และไฟล์หาย
+5) ลองเข้าบัญชีอื่นและตรวจว่าไม่มีปุ่มลบโพสต์ของผู้อื่น
+6) ใช้บัญชีทดสอบอีกบัญชีเพื่อลบบัญชี และตรวจ Authentication > Users
+
+ข้อจำกัด/การระวัง
+- ฟังก์ชันลบบัญชีลบข้อมูลในตาราง post_comments, post_likes, saved_posts, posts, profiles และไฟล์ใน memories/avatars ภายใต้โฟลเดอร์ user ID
+- ถ้ามีตารางอื่นที่เก็บ user_id หรือไฟล์ที่ไม่ได้อยู่ใต้โฟลเดอร์ user ID ต้องเพิ่ม cleanup ให้ตรง schema ก่อนใช้งานจริง
+- หาก Edge Function ลบไฟล์ได้แต่ DB cleanup ล้มเหลว จะรายงาน error; ให้ตรวจ Logs ก่อน retry
+- ไม่ได้แก้ SQL RLS policies ที่มีอยู่

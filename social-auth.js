@@ -92,6 +92,7 @@
       <div class="bj-profile-info"><b>${esc(p.display_name||"Traveler")}</b><small>@${esc(p.username||"member")}</small><small>${esc(p.country||"")}</small></div>
       <button type="button" class="bj-outline" data-social-edit-profile>${t("editProfile")}</button>
       <button type="button" class="bj-text-btn" data-social-logout>${t("logout")}</button>
+      <button type="button" class="bj-danger-link" data-social-delete-account>ลบบัญชี</button>
     </section>`;
   }
   function feedMarkup() {
@@ -105,8 +106,8 @@
     const media=p._media||[];
     return `<article class="bj-post" data-post-id="${esc(p.id)}">
       <div class="bj-post-head"><div class="bj-post-avatar">BJ</div><div><b>Beijing Journey member</b><small>${esc(p.location||"")}${p.post_date?" · "+esc(p.post_date):""}</small></div><span class="bj-visibility">${p.visibility==="public"?"PUBLIC":"PRIVATE"}</span></div>
-      ${media.length?`<div class="bj-post-images ${media.length>1?"multi":""}">${media.map(m=>`<img src="${esc(m._url||"")}" alt="Travel memory" loading="lazy">`).join("")}</div>`:""}
-      <div class="bj-post-actions"><button type="button" data-social-like="${esc(p.id)}">${p._liked?"♥":"♡"} ${p._likes||0}</button><button type="button" data-social-comments="${esc(p.id)}">♡ ${t("comments")} (${p._commentCount||0})</button><button type="button" data-social-save="${esc(p.id)}">${p._saved?"▣":"▢"}</button></div>
+      ${media.length?`<div class="bj-post-images ${media.length>1?"multi":""}">${media.map(m=>m.media_type==="video"?`<video class="bj-memory-video" src="${esc(m._url||"")}" controls playsinline preload="metadata"></video>`:`<img src="${esc(m._url||"")}" alt="Travel memory" loading="lazy">`).join("")}</div>`:""}
+      <div class="bj-post-actions"><button type="button" data-social-like="${esc(p.id)}">${p._liked?"♥":"♡"} ${p._likes||0}</button><button type="button" data-social-comments="${esc(p.id)}">♡ ${t("comments")} (${p._commentCount||0})</button><button type="button" data-social-save="${esc(p.id)}">${p._saved?"▣":"▢"}</button>${p.user_id===state.session?.user?.id?`<button type="button" class="bj-danger-link" data-social-delete-post="${esc(p.id)}">ลบโพสต์</button>`:""}</div>
       ${p.caption?`<p class="bj-caption">${esc(p.caption)}</p>`:""}
       <div class="bj-comments" id="bj-comments-${esc(p.id)}"></div>
     </article>`;
@@ -195,16 +196,39 @@
       <label class="bj-field">${t("place")}<input name="location" maxlength="160"></label>
       <label class="bj-field">${t("date")}<input name="post_date" type="date" value="${new Date().toISOString().slice(0,10)}"></label>
       <label class="bj-field">Visibility<select name="visibility"><option value="private">${t("private")}</option><option value="public">${t("public")}</option></select></label>
-      <label class="bj-field">${t("upload")}<input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple></label>
+      <label class="bj-field">รูปภาพหรือวิดีโอ (ภาพไม่เกิน 10 MB/ไฟล์, วิดีโอไม่เกิน 10 วินาทีและ 25 MB)
+        <input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm" multiple>
+      </label>
+      <p class="bj-upload-hint">เลือกวิดีโอได้ 1 ไฟล์ต่อโพสต์ รองรับ MP4, MOV, WebM</p>
       <button class="bj-primary" type="submit" data-social-submit>${t("publish")}</button>
     </form>`,createPost);
   }
+  function getVideoDuration(file) {
+    return new Promise((resolve,reject)=>{
+      const url=URL.createObjectURL(file), video=document.createElement("video");
+      video.preload="metadata";
+      video.onloadedmetadata=()=>{const duration=video.duration;URL.revokeObjectURL(url);resolve(duration);};
+      video.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("อ่านข้อมูลวิดีโอไม่ได้ กรุณาใช้ MP4, MOV หรือ WebM"));};
+      video.src=url;
+    });
+  }
   async function createPost(form) {
     const fd=new FormData(form), files=Array.from(form.photos.files||[]);
-    if(files.some(f=>f.size>10*1024*1024)) { toast("Each image must be 10 MB or smaller."); return; }
+    const images=files.filter(f=>f.type.startsWith("image/"));
+    const videos=files.filter(f=>f.type.startsWith("video/"));
+    const allowedImages=["image/jpeg","image/png","image/webp","image/heic"];
+    const allowedVideos=["video/mp4","video/quicktime","video/webm"];
+    if(files.some(f=>!allowedImages.includes(f.type)&&!allowedVideos.includes(f.type))) { toast("รองรับเฉพาะ JPEG, PNG, WebP, HEIC, MP4, MOV และ WebM"); return; }
+    if(images.some(f=>f.size>10*1024*1024)) { toast("รูปภาพต้องมีขนาดไม่เกิน 10 MB ต่อไฟล์"); return; }
+    if(videos.length>1) { toast("เลือกวิดีโอได้ 1 ไฟล์ต่อโพสต์"); return; }
+    if(videos.some(f=>f.size>25*1024*1024)) { toast("วิดีโอต้องมีขนาดไม่เกิน 25 MB"); return; }
     setBusy(true);
-    let postId=null;
+    let postId=null, uploadedPaths=[];
     try {
+      for(const video of videos) {
+        const duration=await getVideoDuration(video);
+        if(!Number.isFinite(duration)||duration<=0||duration>10.0) throw new Error("วิดีโอต้องมีความยาวไม่เกิน 10 วินาที");
+      }
       const {data:post,error}=await client.from("posts").insert({
         user_id:state.session.user.id,caption:String(fd.get("caption")||"").trim(),
         location:String(fd.get("location")||"").trim(),post_date:fd.get("post_date")||null,
@@ -212,21 +236,57 @@
       }).select().single();
       if(error) throw error;
       postId=post.id;
-      for(let i=0;i<files.length;i++) {
-        const file=files[i], safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-80)||"photo";
+      const ordered=[...images,...videos];
+      for(let i=0;i<ordered.length;i++) {
+        const file=ordered[i], safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-80)||"media";
         const path=`${state.session.user.id}/${postId}/${crypto.randomUUID()}-${safe}`;
         const {error:upErr}=await client.storage.from("memories").upload(path,file,{contentType:file.type,upsert:false});
         if(upErr) throw upErr;
-        const {error:rowErr}=await client.from("post_media").insert({post_id:postId,storage_path:path,media_type:"image",sort_order:i});
+        uploadedPaths.push(path);
+        const {error:rowErr}=await client.from("post_media").insert({post_id:postId,storage_path:path,media_type:file.type.startsWith("video/")?"video":"image",sort_order:i});
         if(rowErr) throw rowErr;
       }
       $("#modalRoot").innerHTML="";
       await refresh(); toast(t("publish")+" ✓");
     } catch(e) {
       console.error(e);
-      if(postId) await client.from("posts").delete().eq("id",postId);
+      if(uploadedPaths.length) await client.storage.from("memories").remove(uploadedPaths);
+      if(postId) await client.from("posts").delete().eq("id",postId).eq("user_id",state.session.user.id);
       toast(e.message||t("error"));
     } finally { setBusy(false); }
+  }
+  async function deleteOwnPost(postId) {
+    const post=state.posts.find(p=>p.id===postId);
+    if(!post||post.user_id!==state.session.user.id) return;
+    if(!confirm("ต้องการลบโพสต์นี้และไฟล์รูปภาพ/วิดีโอทั้งหมดใช่หรือไม่? การลบไม่สามารถย้อนกลับได้")) return;
+    setBusy(true);
+    try {
+      const paths=(post._media||[]).map(m=>m.storage_path).filter(Boolean);
+      if(paths.length) {
+        const {error:storageError}=await client.storage.from("memories").remove(paths);
+        if(storageError) throw storageError;
+      }
+      const {error}=await client.from("posts").delete().eq("id",postId).eq("user_id",state.session.user.id);
+      if(error) throw error;
+      await refresh(); toast("ลบโพสต์เรียบร้อยแล้ว");
+    } catch(e) { console.error(e); toast("ลบโพสต์ไม่สำเร็จ: "+(e.message||"กรุณาลองอีกครั้ง")); }
+    finally { setBusy(false); }
+  }
+  async function deleteAccount() {
+    const first=confirm("คำเตือน: การลบบัญชีจะลบโปรไฟล์ โพสต์ ความคิดเห็น และไฟล์ Memories/Avatar ของบัญชีนี้อย่างถาวร ต้องการดำเนินการหรือไม่?");
+    if(!first) return;
+    const phrase=prompt('พิมพ์ DELETE เพื่อยืนยันการลบบัญชี');
+    if(phrase!=="DELETE") { toast("ยกเลิกการลบบัญชี"); return; }
+    setBusy(true);
+    try {
+      const {data,error}=await client.functions.invoke("delete-account",{body:{confirmation:"DELETE"}});
+      if(error) throw error;
+      if(!data?.success) throw new Error(data?.error||"ลบบัญชีไม่สำเร็จ");
+      await client.auth.signOut({scope:"local"});
+      state.session=null;state.profile=null;state.posts=[];state.avatarUrl=null;
+      renderSocial();toast("ลบบัญชีเรียบร้อยแล้ว");
+    } catch(e) { console.error(e); toast("ลบบัญชีไม่สำเร็จ: "+(e.message||"กรุณาตรวจสอบการติดตั้ง Edge Function")); }
+    finally { setBusy(false); }
   }
   function editProfileModal() {
     const p=state.profile||{};
@@ -279,7 +339,7 @@
     }
   });
   document.addEventListener("click",async e=>{
-    const b=e.target.closest("[data-social-mode],[data-social-forgot],[data-social-local],[data-social-logout],[data-social-new],[data-social-edit-profile],[data-social-like],[data-social-save],[data-social-comments],[data-social-close]");
+    const b=e.target.closest("[data-social-mode],[data-social-forgot],[data-social-local],[data-social-logout],[data-social-new],[data-social-edit-profile],[data-social-like],[data-social-save],[data-social-comments],[data-social-close],[data-social-delete-post],[data-social-delete-account]");
     if(!b) return;
     if(b.dataset.socialMode) { state.mode=b.dataset.socialMode; renderSocial(); }
     else if(b.hasAttribute("data-social-forgot")) {
@@ -304,6 +364,8 @@
         : await client.from("saved_posts").insert({post_id:post.id,user_id:state.session.user.id});
       if(result.error)toast(result.error.message);else await refresh();
     } else if(b.dataset.socialComments) await showComments(b.dataset.socialComments);
+    else if(b.dataset.socialDeletePost) await deleteOwnPost(b.dataset.socialDeletePost);
+    else if(b.hasAttribute("data-social-delete-account")) await deleteAccount();
     else if(b.hasAttribute("data-social-close")) $("#modalRoot").innerHTML="";
   });
   // Keep the existing on-device journal available; it is not deleted or migrated.
