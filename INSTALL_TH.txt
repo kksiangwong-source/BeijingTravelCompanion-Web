@@ -1,0 +1,57 @@
+คู่มือติดตั้งภาษาไทย — Beijing Journey Social Features
+======================================================
+
+ก่อนเริ่ม
+--------
+1) เปิด GitHub repository แล้วดาวน์โหลด ZIP สำรอง หรือดาวน์โหลดไฟล์ social-auth.js, social-auth.css, index.html และ sw.js
+2) อย่าทดสอบการลบบัญชีด้วยบัญชีหลัก ให้สมัครบัญชีทดสอบก่อน
+3) ใน Supabase ให้ตรวจว่า bucket memories และ avatars มีอยู่แล้ว และ memories เป็น Private
+
+A. ปรับ Storage
+---------------
+1) เปิด Supabase Dashboard > SQL Editor
+2) เปิดไฟล์ supabase/migrations/20261224_social_media_storage.sql
+3) คัดลอก SQL ทั้งหมดไปวางใน SQL Editor
+4) กด Run
+5) ตรวจ Storage > Buckets ว่า memories เป็น Private, ขนาดสูงสุด 25 MB และรองรับ video/mp4, video/quicktime, video/webm
+หมายเหตุ: ถ้ามี policy เดิมชื่อเดียวกัน ให้ตรวจสอบก่อนรัน เพราะ migration นี้จะ replace เฉพาะ policy ชื่อ BJ ที่ระบุไว้เท่านั้น
+
+B. Deploy Edge Function สำหรับลบบัญชี
+--------------------------------------
+วิธีที่แนะนำคือใช้ Supabase CLI บนคอมพิวเตอร์:
+1) วางไฟล์ index.ts ในโฟลเดอร์ supabase/functions/delete-account/
+2) ติดตั้งและ login Supabase CLI
+3) เชื่อม project: supabase link --project-ref YOUR_PROJECT_REF
+4) ตั้ง secrets:
+   supabase secrets set SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+   supabase secrets set SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
+   supabase secrets set SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
+5) Deploy:
+   supabase functions deploy delete-account
+
+สำคัญ: SUPABASE_SERVICE_ROLE_KEY ต้องอยู่ใน Supabase Function Secrets เท่านั้น
+ห้ามใส่ในไฟล์เว็บ ห้าม commit ลง GitHub และห้ามส่งให้ผู้อื่น
+
+C. ผสาน social-auth.js
+----------------------
+ไฟล์ social-auth.js.patch.txt มี code blocks สำหรับจุดที่ต้องแก้ในไฟล์เดิม
+ให้แก้โดยค้นหา anchor text ตามลำดับที่ระบุ และแทนที่เฉพาะ block ที่ตรงกัน
+อย่าอัปโหลด patch file ทับ social-auth.js ทั้งไฟล์
+ถ้าค้นหา anchor ไม่พบ ให้หยุดและส่งภาพหน้าจอ/ข้อความบริเวณนั้นก่อน ไม่ควรเดาตำแหน่ง
+
+D. ทดสอบ
+--------
+1) สมัครบัญชีทดสอบและยืนยันอีเมล
+2) สร้างโพสต์รูปภาพ และตรวจว่ารูปแสดงได้
+3) อัปโหลดวิดีโอ MP4/MOV/WebM ยาวไม่เกิน 10 วินาที ขนาดไม่เกิน 25 MB
+4) ทดลองวิดีโอ 11 วินาที ต้องถูกปฏิเสธ
+5) ลบโพสต์ของบัญชีทดสอบ ตรวจว่าโพสต์และไฟล์แนบหายไป
+6) ลองเปิดบัญชีอื่น ต้องไม่เห็นปุ่มลบโพสต์ของคนอื่น
+7) ทดสอบ Delete Account ด้วยบัญชีทดสอบ ตรวจว่ากลับสู่หน้า Sign in และ user หายจาก Authentication > Users
+
+ข้อจำกัดและความปลอดภัย
+----------------------
+- การตรวจความยาววิดีโอในหน้าเว็บช่วย UX แต่ผู้ใช้ที่แก้ request เองอาจเลี่ยงได้
+- หากต้องการตรวจความยาวแบบบังคับจริง ต้องเพิ่ม video metadata validation ฝั่ง server หรือใช้ media processing service
+- การลบบัญชีต้องลบข้อมูลตาม FK cascade หรือ trigger ที่ตรวจสอบแล้ว หาก schema ปัจจุบันไม่มี ON DELETE CASCADE ต้องเพิ่ม migration ที่ตรงกับ schema จริงก่อน deploy
+- ไม่ควรทำให้ memories เป็น Public เพื่อแก้ปัญหาการแสดงผล; ใช้ signed URL และ policy ที่เหมาะสม
