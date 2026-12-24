@@ -1,29 +1,37 @@
-Beijing Journey — More Screen Premium White/Red v1
+BEIJING JOURNEY — VISUAL REFRESH V1
+====================================
 
-แพตช์นี้ปรับหน้า More ให้ใกล้เคียงภาพตัวอย่าง:
-- Header branding + ภาพ Temple of Heaven
-- Member profile card
-- Trip settings / Backup & restore / App language
-- Tickets & bookings / Packing list / Emergency information / About
-- แถบเลือกภาษา ไทย / English / 中文
-- การ์ดสีขาว ขอบบาง เงานุ่ม และไอคอนแดง
-- ภาพประกอบพระราชวังด้านล่าง
+Included:
+1) travel-memory-enhancements.js
+   - Converts the existing New Post modal into a friendlier Travel Memories composer.
+   - Adds a media preview for selected photos/video.
+   - Adds "Use my current location" GPS check-in.
+   - Uses browser Geolocation permission and BigDataCloud reverse-geocoding endpoint.
+   - Keeps the existing social-auth.js form names and submit flow unchanged.
 
-ไฟล์ใน ZIP:
-1) index.html — ใช้แทนที่ไฟล์เดิม
-2) sw.js — ใช้แทนที่ไฟล์เดิม (เปลี่ยน cache version)
-3) more-dashboard.js — เพิ่มไฟล์ใหม่
-4) more-dashboard.css — เพิ่มไฟล์ใหม่
-5) more-header-art.webp — เพิ่มไฟล์ใหม่
-6) more-footer-art.webp — เพิ่มไฟล์ใหม่
+2) travel-memory-ui.css
+   - Applies a consistent porcelain-white / wine-red / champagne visual system.
+   - Adds editorial image treatments to Home, Plan, Explore and Memories page headings.
+   - Uses existing More dashboard artwork (more-header-art.webp / more-footer-art.webp).
+   - Sets responsive image aspect ratios and improves card, map and modal presentation.
 
-วิธีติดตั้ง:
-- แตก ZIP
-- GitHub repo: kksiangwong-source/BeijingTravelCompanion-Web
-- Upload ทั้ง 6 ไฟล์ที่ root (ระดับเดียวกับ app.js)
-- Commit to main
-- รอ GitHub Pages deploy แล้วเปิดเว็บใน Incognito หรือ Ctrl+Shift+R
+INSTALLATION
+------------
+A. Upload both new files to the repository root (same level as index.html).
+B. In index.html, add this stylesheet after more-dashboard.css:
+   <link rel="stylesheet" href="travel-memory-ui.css">
 
-การ์ดจะพาไปยังหน้าเดิมของ Trip settings, Tickets, Packing และ Emergency;
-Backup & restore เปิดหน้า Settings เดิม; Profile เปิด Memories/บัญชีสมาชิก.
-ไม่ได้แก้ app.js, Supabase schema, posts, likes, comments หรือข้อมูลทริป.
+C. Add this script after social-auth.js and before more-dashboard.js:
+   <script src="travel-memory-enhancements.js"></script>
+
+D. Commit changes to main, then refresh the site with Ctrl+Shift+R.
+
+IMPORTANT
+---------
+- Do not replace social-auth.js, social-auth.css, app.js, or existing database policies with these files.
+- GPS requires HTTPS (GitHub Pages is HTTPS) and explicit permission from the user.
+- Reverse geocoding needs internet access. If place lookup fails, the location field remains editable.
+- Location is only written to the existing location text field after the user taps the GPS button.
+- The app currently stores a readable place/address, not precise latitude/longitude. This package does not add a database column for coordinates.
+- This is a visual/UX enhancement package, not a full redesign of every individual screen. It applies a shared visual system to main screens while preserving existing app behavior.
+- Please test on a copy/test account before relying on it.
