@@ -1,37 +1,35 @@
-BEIJING JOURNEY — VISUAL REFRESH V1
-====================================
+BEIJING JOURNEY — VISUAL REFRESH V1.1 (FIXED INSTALL)
+=====================================================
 
-Included:
-1) travel-memory-enhancements.js
-   - Converts the existing New Post modal into a friendlier Travel Memories composer.
-   - Adds a media preview for selected photos/video.
-   - Adds "Use my current location" GPS check-in.
-   - Uses browser Geolocation permission and BigDataCloud reverse-geocoding endpoint.
-   - Keeps the existing social-auth.js form names and submit flow unchanged.
+WHY THE FIRST ZIP DID NOT CHANGE THE SCREEN
+The new CSS and JavaScript were not referenced from index.html. This package includes
+an updated index.html that loads both files in the correct order.
 
-2) travel-memory-ui.css
-   - Applies a consistent porcelain-white / wine-red / champagne visual system.
-   - Adds editorial image treatments to Home, Plan, Explore and Memories page headings.
-   - Uses existing More dashboard artwork (more-header-art.webp / more-footer-art.webp).
-   - Sets responsive image aspect ratios and improves card, map and modal presentation.
+FILES
+-----
+index.html                       Replace the existing repository-root index.html.
+travel-memory-ui.css             Add to repository root.
+travel-memory-enhancements.js    Add to repository root.
 
-INSTALLATION
-------------
-A. Upload both new files to the repository root (same level as index.html).
-B. In index.html, add this stylesheet after more-dashboard.css:
-   <link rel="stylesheet" href="travel-memory-ui.css">
+INSTALL ON GITHUB
+-----------------
+1. Extract this ZIP.
+2. In your repository root (same level as app.js and social-auth.js), upload all 3 files.
+3. Replace the existing index.html when GitHub asks.
+4. Commit to main.
+5. Open the published app and hard-refresh (Ctrl+Shift+R). On iPhone, close the installed
+   PWA/browser tab completely and reopen it. If it still shows the old version, clear
+   the website data/cache for the GitHub Pages site.
 
-C. Add this script after social-auth.js and before more-dashboard.js:
-   <script src="travel-memory-enhancements.js"></script>
+ORDER IS IMPORTANT
+------------------
+index.html loads travel-memory-ui.css after more-dashboard.css.
+index.html loads travel-memory-enhancements.js after social-auth.js.
 
-D. Commit changes to main, then refresh the site with Ctrl+Shift+R.
-
-IMPORTANT
----------
-- Do not replace social-auth.js, social-auth.css, app.js, or existing database policies with these files.
-- GPS requires HTTPS (GitHub Pages is HTTPS) and explicit permission from the user.
-- Reverse geocoding needs internet access. If place lookup fails, the location field remains editable.
-- Location is only written to the existing location text field after the user taps the GPS button.
-- The app currently stores a readable place/address, not precise latitude/longitude. This package does not add a database column for coordinates.
-- This is a visual/UX enhancement package, not a full redesign of every individual screen. It applies a shared visual system to main screens while preserving existing app behavior.
-- Please test on a copy/test account before relying on it.
+SAFETY
+------
+- This does not replace social-auth.js or social-auth.css.
+- This does not change Supabase schema or policies.
+- GPS requires HTTPS and user permission.
+- Reverse geocoding requires internet access; the location field remains editable.
+- Test with a non-sensitive test post before normal use.
