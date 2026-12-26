@@ -150,12 +150,13 @@ document.addEventListener("submit",e=>{
 (function(){"use strict";
 let on=false;const prev=window.render;
 window.render=function(){
- if(on&&activeTab==="more"&&window.__bjMoreBaseRender){moreTab="budget";window.__bjMoreBaseRender();}else prev();
+ if(on&&activeTab==="more"&&window.__bjMoreBaseRender){window.__bjMoreBaseRender();}else prev();
 };
-const openBudget=()=>{on=true;switchTab("more");window.scrollTo(0,0);};
+const openBudget=()=>{on=true;moreTab="budget";switchTab("more");window.scrollTo(0,0);};
 document.addEventListener("click",e=>{
  if(e.target.closest('[data-action="goto"][data-value="budget"]')){e.preventDefault();e.stopImmediatePropagation();openBudget();return;}
- if(e.target.closest('.bottom-nav button,[data-action="moreTab"]'))on=false;
+ if(e.target.closest('.bottom-nav button'))on=false;
+ if(e.target.closest('[data-action="moreTab"]'))on=true;
 },true);
 const b=document.createElement("button");b.id="bjMoney";b.textContent="💰 ค่าใช้จ่าย";
 b.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 144px);z-index:50;background:#fff;color:#a52632;border:2px solid #a52632;border-radius:24px;padding:10px 14px;font-weight:700;box-shadow:0 4px 14px #0003";
@@ -243,3 +244,6 @@ let n=0;const t=setInterval(()=>{
  localStorage.setItem("bjMore","1");save();if(typeof render==="function")render();
 },300);
 })();
+
+/* iPhone zooms into inputs smaller than 16px and pushes the form off screen */
+document.head.insertAdjacentHTML("beforeend","<style>input,select,textarea{font-size:16px!important}</style>");
