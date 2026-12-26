@@ -40,7 +40,7 @@ function translateText(node){
  const l=lang();
  for(const source of ordered[l]){
    const target=aliases[l].get(source);
-   if(source===target)continue;
+   if(source===target||!value.includes(source))continue;
    const re=/^[A-Za-z0-9][A-Za-z0-9 '&/+-]*$/.test(source)
      ? new RegExp("(?<![A-Za-z])"+escRe(source)+"(?![A-Za-z])","g")
      : new RegExp(escRe(source),"g");

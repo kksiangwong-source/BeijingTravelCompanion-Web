@@ -1,5 +1,6 @@
-const CACHE="beijing-journey-forbidden-city-v4";
+const CACHE="beijing-journey-final-v5";
 const CORE=[
+ "./final-plan.js","./itinerary-jinshanling-update.js?v=1","./iphone-responsive.css",
  "./","./index.html","./styles.css","./v2.css","./v3.css","./v4.css","./v6.css","./v7.css",
  "./hsk-vocabulary.css","./phrasebook-4lang.css","./social-auth.css","./premium-red-theme.css","./more-dashboard.css",
  "./travel-memory-ui.css","./forbidden-city.css","./visual-theme-fix.css","./app-icon-theme.css",
