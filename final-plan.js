@@ -76,6 +76,19 @@ const PLACES=[
 ["รถไป Jinshanling · 31 ธ.ค. 08:00","东直门长途汽车站"],
 ["สนามบินขากลับ · 3 ม.ค.","北京首都国际机场T3航站楼"],
 ["Destination","北京市朝阳区工体西路7号"],
+["พระราชวังฤดูร้อน · 2 ม.ค.","颐和园"],
+["หอเทียนฟ้า · 1 ม.ค.","天坛公园"],
+["เป็ดปักกิ่ง · 29 ธ.ค.","四季民福烤鸭店（故宫店）南池子大街11号"],
+["บะหมี่จ๋าเจี้ยง · 28 ธ.ค.","方砖厂69号炸酱面"],
+["เกี๊ยว · 1 ม.ค.","宝源饺子屋（麦子店街）"],
+["ช้อปปิ้ง","西单商业街"],
+["ช้อปปิ้ง","王府井 北京apm"],
+["ถั่วคั่ว · ใกล้โรงแรม","王老头炒货（玉蜓桥店）"],
+["ตลาดของเก่า","潘家园旧货市场"],
+["ตรอกเก่า","大栅栏 杨梅竹斜街"],
+["ตรอกเก่า","烟袋斜街"],
+["หม้อไฟ · ใกล้โรงแรม","紫京楼火锅（宋家庄店）"],
+["ผลไม้แห้งค้าส่ง","新发地农产品批发市场干果区"],
 ["THE BOX","THE BOX朝外年轻力中心"],
 ["Hopson One","合生汇购物中心（双井）"]];
 const TICKETS=[
@@ -147,4 +160,86 @@ document.addEventListener("click",e=>{
 const b=document.createElement("button");b.id="bjMoney";b.textContent="💰 ค่าใช้จ่าย";
 b.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 144px);z-index:50;background:#fff;color:#a52632;border:2px solid #a52632;border-radius:24px;padding:10px 14px;font-weight:700;box-shadow:0 4px 14px #0003";
 b.onclick=openBudget;document.body.appendChild(b);
+})();
+
+/* Restore Summer Palace on 2 Jan in place of Temple of Heaven */
+(function(){"use strict";
+let n=0;const t=setInterval(()=>{
+ if(++n>300)clearInterval(t);
+ if(typeof state==="undefined"||localStorage.getItem("bjShopping")!=="1")return;
+ clearInterval(t);
+ if(localStorage.getItem("bjSummer")==="1")return;
+ const d=(state.days||[]).find(x=>x.date==="2027-01-02");if(!d)return;
+ const it=d.items.find(i=>/Temple of Heaven/.test(i.name));
+ if(it){Object.assign(it,{time:"10:30",end:"13:30",name:"Summer Palace 颐和园",desc:"Leave hotel about 09:00.",status:"planned"});}
+ const h=d.items.find(i=>/Tangquan/.test(i.name));if(h&&h.time==="14:30")h.time="15:00";
+ d.title="Summer Palace · Hot spring";
+ (state.destinations||[]).forEach(p=>{if(/Temple of Heaven/i.test(p.name||""))Object.assign(p,{name:"Summer Palace 颐和园",lat:39.9999,lng:116.2755});});
+ localStorage.setItem("bjSummer","1");save();if(typeof render==="function")render();
+},300);
+})();
+
+/* Temple of Heaven on 1 Jan, replacing the hotel nap */
+(function(){"use strict";
+let n=0;const t=setInterval(()=>{
+ if(++n>300)clearInterval(t);
+ if(typeof state==="undefined"||localStorage.getItem("bjSummer")!=="1")return;
+ clearInterval(t);
+ if(localStorage.getItem("bjHeaven")==="1")return;
+ const d=(state.days||[]).find(x=>x.date==="2027-01-01");if(!d)return;
+ const nap=d.items.find(i=>/nap/i.test(i.name));
+ if(nap)Object.assign(nap,{time:"14:00",end:"16:00",name:"Temple of Heaven 天坛",desc:"Check last entry to the halls.",status:"planned"});
+ (state.destinations=state.destinations||[]).push({name:"Temple of Heaven 天坛",lat:39.8822,lng:116.4066,day:"2027-01-01"});
+ localStorage.setItem("bjHeaven","1");save();if(typeof render==="function")render();
+},300);
+})();
+
+/* Food, shopping and subway routes */
+(function(){"use strict";
+let n=0;const t=setInterval(()=>{
+ if(++n>300)clearInterval(t);
+ if(typeof state==="undefined"||localStorage.getItem("bjHeaven")!=="1")return;
+ clearInterval(t);
+ if(localStorage.getItem("bjFood")==="1")return;
+ const day=d=>(state.days||[]).find(x=>x.date===d)||{items:[]};
+ const add=(date,time,end,name,desc)=>{const d=day(date);if(d.items.some(i=>i.name===name))return;
+  d.items.push({time,end,name,desc,transport:"",status:"planned",cost:0,notes:""});d.items.sort((a,b)=>a.time.localeCompare(b.time));};
+ const set=(date,re,o)=>{const i=day(date).items.find(x=>re.test(x.name));if(i)Object.assign(i,o);};
+ add("2026-12-28","17:00","18:00","Xidan 西单 · shopping","Local shopping area.");
+ add("2026-12-28","18:15","19:15","Zhajiangmian 方砖厂69号","Beijing noodles.");
+ set("2026-12-28",/Houhai/,{time:"19:30",end:"21:00",name:"Houhai 后海 · evening walk"});
+ add("2026-12-29","12:30","13:45","Peking duck · Siji Minfu 四季民福 (南池子)","Queue can be long.");
+ set("2026-12-29",/Jingshan/,{time:"14:00",end:"15:00",desc:"Viewpoint."});
+ set("2026-12-29",/Return \/ rest/,{time:"15:15",end:"18:00",name:"Wangfujing 王府井 · Beijing apm",desc:"Shopping."});
+ set("2027-01-01",/Sanlitun/,{desc:"Dinner idea: Baoyuan Dumplings 宝源饺子屋."});
+ const R=[["2026-12-28",/PKX/,"Airport Express to Caoqiao, Line 10 to Songjiazhuang"],["2026-12-28",/Qianmen/,"Line 5 to Chongwenmen, Line 2 to Qianmen"],["2026-12-28",/Xidan/,"Line 2 to Xuanwumen, Line 4 to Xidan"],["2026-12-28",/Zhajiang/,"Line 4 to Ping'anli, Line 6 to Beihai North + walk"],
+ ["2026-12-29",/Tiananmen/,"Line 5 to Dongdan, Line 1 to Tiananmen East"],["2026-12-29",/Wangfujing/,"Return: Line 1 to Dongdan, Line 5"],
+ ["2026-12-30",/Universal/,"Line 10 to Shuangjing, Line 7 to Universal Resort"],["2026-12-31",/Dongzhimen|Hotel to/,"Line 5 to Yonghegong, Line 2 to Dongzhimen"],
+ ["2027-01-01",/Lama/,"Line 5 to Yonghegong"],["2027-01-01",/Temple of Heaven/,"Line 5 to Tiantandongmen"],["2027-01-01",/THE BOX/,"Line 5 to Dongsi, Line 6 to Dongdaqiao"],["2027-01-01",/Destination/,"Taxi back late at night"],
+ ["2027-01-02",/Summer/,"Line 10 to Jiaomen West, Line 4 to Beigongmen"],["2027-01-02",/Hopson/,"Line 7/14 Jiulongshan"],["2027-01-03",/PEK/,"Taxi (not subway)"]];
+ R.forEach(r=>set(r[0],r[1],{transport:r[2]}));
+ localStorage.setItem("bjFood","1");save();if(typeof render==="function")render();
+},300);
+})();
+
+/* Old streets, market, nuts shop, hot pot */
+(function(){"use strict";
+let n=0;const t=setInterval(()=>{
+ if(++n>300)clearInterval(t);
+ if(typeof state==="undefined"||localStorage.getItem("bjFood")!=="1")return;
+ clearInterval(t);
+ if(localStorage.getItem("bjMore")==="1")return;
+ const add=(date,time,end,name,desc,transport)=>{const d=(state.days||[]).find(x=>x.date===date);if(!d||d.items.some(i=>i.name===name))return;
+  d.items.push({time,end,name,desc,transport,status:"planned",cost:0,notes:""});d.items.sort((a,b)=>a.time.localeCompare(b.time));};
+ add("2026-12-28","11:00","12:30","王老头炒货 (玉蜓桥) · nuts","Optional. Check the branch in Amap.","Line 5 to Puhuangyu");
+ add("2026-12-28","15:30","16:30","Dashilan 大栅栏 · 杨梅竹斜街","Old streets beside Qianmen.","Walk from Qianmen");
+ add("2026-12-28","19:35","20:15","Yandai Xiejie 烟袋斜街","Old lane by Houhai.","Walk");
+ add("2026-12-31","18:30","20:00","Zijinglou Hot Pot 紫京楼 (宋家庄)","Optional dinner near hotel.","Walk or taxi");
+ add("2027-01-02","08:00","09:15","Panjiayuan 潘家园 antique market","Leave hotel 07:15. Skip if tired.","Line 10 to Panjiayuan");
+ const s=(state.days||[]).find(x=>x.date==="2027-01-02")?.items.find(i=>/Summer/.test(i.name));
+ if(s){s.desc="From Panjiayuan.";s.transport="Line 10 to Jiaomen West area, Line 4 to Beigongmen";s.transport="Line 10, then Line 4 to Beigongmen";}
+ state.destinations=state.destinations||[];
+ [["Dashilan 大栅栏",39.8952,116.3955,"2026-12-28"],["Yandai Xiejie 烟袋斜街",39.939,116.393,"2026-12-28"],["Panjiayuan 潘家园",39.8746,116.461,"2027-01-02"],["Zijinglou Hot Pot",39.84061,116.43118,"2026-12-31"]].forEach(p=>state.destinations.push({name:p[0],lat:p[1],lng:p[2],day:p[3]}));
+ localStorage.setItem("bjMore","1");save();if(typeof render==="function")render();
+},300);
 })();
