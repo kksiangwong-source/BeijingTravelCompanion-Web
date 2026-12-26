@@ -105,7 +105,7 @@
   function postMarkup(p) {
     const media=p._media||[];
     return `<article class="bj-post" data-post-id="${esc(p.id)}">
-      <div class="bj-post-head"><div class="bj-post-avatar">BJ</div><div><b>Beijing Journey member</b><small>${esc(p.location||"")}${p.post_date?" · "+esc(p.post_date):""}</small></div><span class="bj-visibility">${p.visibility==="public"?"PUBLIC":"PRIVATE"}</span></div>
+      <div class="bj-post-head"><div class="bj-post-avatar">BJ</div><div><b>${esc(nameOf(p.user_id))}</b><small>${esc(p.location||"")}${p.post_date?" · "+esc(p.post_date):""}</small></div><span class="bj-visibility">${p.visibility==="public"?"PUBLIC":"PRIVATE"}</span></div>
       ${media.length?`<div class="bj-post-images ${media.length>1?"multi":""}">${media.map(m=>m.media_type==="video"?`<video class="bj-memory-video" src="${esc(m._url||"")}" controls playsinline preload="metadata"></video>`:`<img src="${esc(m._url||"")}" alt="Travel memory" loading="lazy">`).join("")}</div>`:""}
       <div class="bj-post-actions"><button type="button" data-social-like="${esc(p.id)}">${p._liked?"♥":"♡"} ${p._likes||0}</button><button type="button" data-social-comments="${esc(p.id)}">♡ ${t("comments")} (${p._commentCount||0})</button><button type="button" data-social-save="${esc(p.id)}">${p._saved?"▣":"▢"}</button>${p.user_id===state.session?.user?.id?`<button type="button" class="bj-danger-link" data-social-delete-post="${esc(p.id)}">ลบโพสต์</button>`:""}</div>
       ${p.caption?`<p class="bj-caption">${esc(p.caption)}</p>`:""}
@@ -127,6 +127,18 @@
       state.avatarUrl=signed?.signedUrl||null;
     }
   }
+  const names={};
+  async function loadNames(ids) {
+    const want=[...new Set(ids)].filter(id=>id&&!names[id]);
+    if(!want.length) return;
+    const {data,error}=await client.from("profiles").select("id,display_name,username").in("id",want);
+    if(error) { console.warn("names:",error.message); return; }
+    (data||[]).forEach(p=>{const n=p.display_name||p.username; if(n) names[p.id]=n;});
+  }
+  function nameOf(id) {
+    if(id===state.session?.user?.id && state.profile) return state.profile.display_name||state.profile.username||"Member";
+    return names[id]||"Member";
+  }
   async function loadFeed() {
     const {data,error}=await client.from("posts").select("id,user_id,caption,location,post_date,visibility,created_at,post_media(id,storage_path,media_type,sort_order)").order("created_at",{ascending:false}).limit(50);
     if(error) throw error;
@@ -137,6 +149,7 @@
       ids.length?client.from("saved_posts").select("post_id").eq("user_id",state.session.user.id).in("post_id",ids):Promise.resolve({data:[]})
     ]);
     if(likes.error||comments.error||saved.error) throw likes.error||comments.error||saved.error;
+    await loadNames((data||[]).map(p=>p.user_id));
     state.posts=await Promise.all((data||[]).map(async p=>{
       const media=await Promise.all((p.post_media||[]).sort((a,b)=>a.sort_order-b.sort_order).map(async m=>{
         const {data:s}=await client.storage.from("memories").createSignedUrl(m.storage_path,3600);
@@ -325,8 +338,9 @@
     if(slot.dataset.loaded==="1") { slot.innerHTML=""; slot.dataset.loaded="0"; return; }
     const {data,error}=await client.from("post_comments").select("id,user_id,comment,created_at").eq("post_id",postId).order("created_at");
     if(error) { toast(error.message); return; }
+    await loadNames((data||[]).map(c=>c.user_id));
     slot.dataset.loaded="1";
-    slot.innerHTML=`<div class="bj-comment-list">${(data||[]).map(c=>`<p><b>Member</b> ${esc(c.comment)}</p>`).join("")}</div>
+    slot.innerHTML=`<div class="bj-comment-list">${(data||[]).map(c=>`<p><b>${esc(nameOf(c.user_id))}</b> ${esc(c.comment)}</p>`).join("")}</div>
       <form class="bj-comment-form" data-social-comment-form="${esc(postId)}"><input name="comment" maxlength="2000" placeholder="${t("comment")}" required><button type="submit">➤</button></form>`;
   }
   document.addEventListener("submit",async e=>{
