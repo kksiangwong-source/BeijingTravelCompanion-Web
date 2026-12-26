@@ -247,3 +247,26 @@ let n=0;const t=setInterval(()=>{
 
 /* iPhone zooms into inputs smaller than 16px and pushes the form off screen */
 document.head.insertAdjacentHTML("beforeend","<style>input,select,textarea{font-size:16px!important}</style>");
+
+/* Refresh: fetch new files, keep the offline copy and saved data */
+(function(){"use strict";
+const b=document.createElement("button");b.id="bjRefresh";b.textContent="🔄";b.setAttribute("aria-label","Refresh");
+b.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 198px);z-index:50;width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid #a52632;font-size:20px;box-shadow:0 4px 14px #0003";
+b.onclick=async()=>{
+ b.disabled=true;b.textContent="⏳";
+ try{
+  if("caches" in window){
+   for(const name of await caches.keys()){
+    const c=await caches.open(name);
+    for(const req of await c.keys()){
+     if(new URL(req.url).origin!==location.origin)continue;
+     try{const res=await fetch(req.url,{cache:"reload"});if(res.ok)await c.put(req,res);}catch(e){}
+    }
+   }
+  }
+  const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update();
+ }catch(e){console.warn(e);}
+ location.reload();
+};
+document.body.appendChild(b);
+})();
