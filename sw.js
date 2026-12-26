@@ -1,4 +1,4 @@
-const CACHE="beijing-journey-final-v7";
+const CACHE="beijing-journey-final-v8";
 const CORE=[
  "./final-plan.js","./itinerary-jinshanling-update.js?v=1","./iphone-responsive.css",
  "./","./index.html","./styles.css","./v2.css","./v3.css","./v4.css","./v6.css","./v7.css",

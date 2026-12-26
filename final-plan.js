@@ -96,3 +96,55 @@ const b=document.createElement("button");b.id="bjCard";b.textContent="🚕 ก�
 b.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);z-index:50;background:#a52632;color:#fff;border:0;border-radius:24px;padding:12px 16px;font-weight:700;box-shadow:0 4px 14px #0004";
 b.onclick=open;document.body.appendChild(b);
 })();
+
+/* Budget: THB / CNY / GBP and 50/50 split */
+(function(){"use strict";
+const $q=s=>document.querySelector(s);
+const h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const CUR={THB:"บาท (THB)",CNY:"หยวน (CNY)",GBP:"ปอนด์ (GBP)"};
+const rates=()=>Object.assign({THB:1,CNY:5.1,GBP:43.5},state.rates||{});
+const who=()=>state.payers||["Ice","คนที่ 2"];
+const thb=e=>e.thb!=null?Number(e.thb):Number(e.homeAmount||0);
+const fmt=n=>"฿"+(Number(n)||0).toLocaleString("th-TH",{maximumFractionDigits:2});
+window.budgetView=function(){
+ const list=state.expenses||[],total=list.reduce((s,e)=>s+thb(e),0),budget=Number(state.budget)||0,p=who(),r=rates();
+ let owe=0; /* positive: person 2 owes person 1 */
+ list.forEach(e=>{if(e.split)owe+=(e.payer===1?-1:1)*thb(e)/2;});
+ const sum=Math.abs(owe)<0.01?"ไม่มียอดค้าง":`${h(p[owe>0?1:0])} ต้องจ่ายคืน ${h(p[owe>0?0:1])} <b>${fmt(Math.abs(owe))}</b>`;
+ return `<div class="card"><h2>ค่าใช้จ่าย</h2><p>รวม <b>${fmt(total)}</b>${budget?` · คงเหลือ <b>${fmt(budget-total)}</b>`:""}</p><p>${sum}</p><button class="btn" data-action="addExpense">＋ เพิ่มรายการ</button></div>`+
+ `<div class="card">${list.map((e,i)=>`<div style="border-bottom:1px solid #eee;padding:10px 0"><b>${h(e.title||e.category)}</b> · ${h(e.amount)} ${h(e.currency)} (${fmt(thb(e))})<br><small>${h(e.date)} · จ่ายโดย ${h(p[e.payer===1?1:0])} · ${e.split?"หารกัน คนละ "+fmt(thb(e)/2):"จ่ายเอง"}</small> <button class="btn smallbtn" data-action="deleteExpense" data-value="${i}">ลบ</button></div>`).join("")||"ยังไม่มีรายการ"}</div>`+
+ `<div class="card"><form id="bjSet"><div class="field"><label>งบรวม (บาท)</label><input name="budget" type="number" step="any" value="${budget||""}"></div><div class="field"><label>1 หยวน = กี่บาท</label><input name="CNY" type="number" step="any" value="${r.CNY}"></div><div class="field"><label>1 ปอนด์ = กี่บาท</label><input name="GBP" type="number" step="any" value="${r.GBP}"></div><div class="field"><label>ชื่อคนที่ 1</label><input name="a" value="${h(p[0])}"></div><div class="field"><label>ชื่อคนที่ 2</label><input name="b" value="${h(p[1])}"></div><button class="btn">บันทึกการตั้งค่า</button></form></div>`;
+};
+window.expenseModal=function(){
+ const p=who(),opt=(v,t)=>`<option value="${v}">${h(t)}</option>`;
+ modal("เพิ่มค่าใช้จ่าย",`<form id="bjExp"><div class="field"><label>รายการ</label><input name="title" required></div><div class="field"><label>จำนวนเงิน</label><input name="amount" type="number" step="any" min="0" inputmode="decimal" required></div><div class="field"><label>สกุลเงิน</label><select name="currency">${Object.keys(CUR).map(k=>`<option value="${k}" ${k==="CNY"?"selected":""}>${CUR[k]}</option>`).join("")}</select></div><div class="field"><label>วันที่</label><input name="date" type="date" value="${new Date().toLocaleDateString("en-CA")}"></div><div class="field"><label>ใครจ่าย</label><select name="payer">${opt(0,p[0])}${opt(1,p[1])}</select></div><div class="field"><label>แบบ</label><select name="split">${opt(1,"หารกันคนละครึ่ง")}${opt("","จ่ายเอง ไม่หาร")}</select></div><button class="btn">บันทึกค่าใช้จ่าย</button></form>`);
+};
+document.addEventListener("submit",e=>{
+ const f=e.target;if(f.id!=="bjExp"&&f.id!=="bjSet")return;
+ e.preventDefault();const x=Object.fromEntries(new FormData(f));
+ if(f.id==="bjExp"){
+  x.amount=Number(x.amount)||0;x.payer=Number(x.payer);x.split=!!x.split;x.category="Other";
+  x.thb=Math.round(x.amount*rates()[x.currency]*100)/100;x.homeAmount=x.thb;
+  (state.expenses=state.expenses||[]).push(x);closeModal();
+ }else{
+  state.budget=Number(x.budget)||0;state.rates={CNY:Number(x.CNY)||5.1,GBP:Number(x.GBP)||43.5};state.payers=[x.a||"Ice",x.b||"คนที่ 2"];
+ }
+ save();render();toast("บันทึกแล้ว");
+});
+})();
+
+/* The More dashboard has no Budget entry: add a direct way in */
+(function(){"use strict";
+let on=false;const prev=window.render;
+window.render=function(){
+ if(on&&activeTab==="more"&&window.__bjMoreBaseRender){moreTab="budget";window.__bjMoreBaseRender();}else prev();
+};
+const openBudget=()=>{on=true;switchTab("more");window.scrollTo(0,0);};
+document.addEventListener("click",e=>{
+ if(e.target.closest('[data-action="goto"][data-value="budget"]')){e.preventDefault();e.stopImmediatePropagation();openBudget();return;}
+ if(e.target.closest('.bottom-nav button,[data-action="moreTab"]'))on=false;
+},true);
+const b=document.createElement("button");b.id="bjMoney";b.textContent="💰 ค่าใช้จ่าย";
+b.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 144px);z-index:50;background:#fff;color:#a52632;border:2px solid #a52632;border-radius:24px;padding:10px 14px;font-weight:700;box-shadow:0 4px 14px #0003";
+b.onclick=openBudget;document.body.appendChild(b);
+})();
