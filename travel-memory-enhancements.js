@@ -41,7 +41,7 @@
       picker.innerHTML = `
         <div class="bj-media-picker-icon" aria-hidden="true">＋</div>
         <b>Add photos or video</b>
-        <small>Choose from your device · up to 10 seconds for video</small>
+        <small>Choose from your device · up to 60 seconds for video</small>
         <span class="bj-media-picker-types">JPG · PNG · HEIC · MP4 · MOV · WebM</span>`;
       fileInput.parentNode.insertBefore(picker, fileInput);
       picker.appendChild(fileInput);
@@ -133,7 +133,7 @@
       submit.classList.add("bj-share-memory");
     }
     const helper = form.querySelector(".bj-upload-hint");
-    if (helper) helper.textContent = "One video per post · maximum 10 seconds and 25 MB. Photos up to 10 MB each.";
+    if (helper) helper.textContent = "One video per post · maximum 60 seconds and 50 MB. Photos up to 10 MB each.";
   }
 
   const observer = new MutationObserver(() => {

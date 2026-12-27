@@ -219,10 +219,11 @@
   function getVideoDuration(file) {
     return new Promise((resolve,reject)=>{
       const url=URL.createObjectURL(file), video=document.createElement("video");
-      video.preload="metadata";
+      video.preload="metadata";video.muted=true;video.playsInline=true;
+      setTimeout(()=>resolve(1),6000);
       video.onloadedmetadata=()=>{const duration=video.duration;URL.revokeObjectURL(url);resolve(duration);};
       video.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("อ่านข้อมูลวิดีโอไม่ได้ กรุณาใช้ MP4, MOV หรือ WebM"));};
-      video.src=url;
+      video.src=url;video.load();
     });
   }
   async function createPost(form) {
@@ -234,13 +235,13 @@
     if(files.some(f=>!allowedImages.includes(f.type)&&!allowedVideos.includes(f.type))) { toast("รองรับเฉพาะ JPEG, PNG, WebP, HEIC, MP4, MOV และ WebM"); return; }
     if(images.some(f=>f.size>10*1024*1024)) { toast("รูปภาพต้องมีขนาดไม่เกิน 10 MB ต่อไฟล์"); return; }
     if(videos.length>1) { toast("เลือกวิดีโอได้ 1 ไฟล์ต่อโพสต์"); return; }
-    if(videos.some(f=>f.size>25*1024*1024)) { toast("วิดีโอต้องมีขนาดไม่เกิน 25 MB"); return; }
+    if(videos.some(f=>f.size>50*1024*1024)) { toast("วิดีโอต้องมีขนาดไม่เกิน 50 MB"); return; }
     setBusy(true);
     let postId=null, uploadedPaths=[];
     try {
       for(const video of videos) {
         const duration=await getVideoDuration(video);
-        if(!Number.isFinite(duration)||duration<=0||duration>10.0) throw new Error("วิดีโอต้องมีความยาวไม่เกิน 10 วินาที");
+        if(!Number.isFinite(duration)||duration<=0||duration>60.5) throw new Error("วิดีโอต้องมีความยาวไม่เกิน 60 วินาที");
       }
       const {data:post,error}=await client.from("posts").insert({
         user_id:state.session.user.id,caption:String(fd.get("caption")||"").trim(),
@@ -263,6 +264,7 @@
       await refresh(); toast(t("publish")+" ✓");
     } catch(e) {
       console.error(e);
+      alert("โพสต์ไม่สำเร็จ: "+(e.message||e));
       if(uploadedPaths.length) await client.storage.from("memories").remove(uploadedPaths);
       if(postId) await client.from("posts").delete().eq("id",postId).eq("user_id",state.session.user.id);
       toast(e.message||t("error"));
@@ -401,3 +403,20 @@
   }
   init().catch(e=>console.error("Supabase init:",e));
 })();
+/* Tap a post photo to view it full screen */
+document.addEventListener("click",e=>{
+  const img=e.target.closest(".bj-post-images img");
+  if(!img) return;
+  const o=document.createElement("div");
+  o.id="bjViewer";
+  o.style.cssText="position:fixed;inset:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom";
+  const big=document.createElement("img");
+  big.src=img.src; big.alt=img.alt;
+  big.style.cssText="max-width:100%;max-height:100%;object-fit:contain";
+  const x=document.createElement("button");
+  x.textContent="✕"; x.setAttribute("aria-label","Close");
+  x.style.cssText="position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px";
+  o.append(big,x);
+  o.onclick=ev=>{ if(ev.target!==big) o.remove(); };
+  document.body.appendChild(o);
+});
